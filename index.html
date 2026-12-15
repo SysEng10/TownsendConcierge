@@ -10,6 +10,7 @@
       body { padding-bottom: 72px; }
       .x-banner { padding: 8px 16px; border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-secondary); font: var(--type-caption); text-align: center; }
       .x-banner strong { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .foot > p { flex: 1 1 100%; margin: 0; }
       .x-foot-banner { flex: 1 1 100%; border-radius: var(--r-m); text-align: left; }
 
       /* top menu, after the nav component's segment track */
@@ -594,11 +595,95 @@
             <div class="links"><button class="x-cta" type="button" disabled>Sign in (not available in prototype)</button></div>
           </section>
         </div>
+
+        <!-- LEGAL AND NOTICES -->
+        <div class="main x-view" data-view="legal" data-title="Legal and notices">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Legal and notices</p>
+              <h1 tabindex="-1">Disclosures, privacy, and terms.</h1>
+              <p class="hero__sub">Sample wording for a fictional California practice. Every item needs review by a healthcare attorney before launch.</p>
+            </div>
+          </section>
+
+          <aside class="callout" aria-label="Emergency">
+            <p class="callout__head">Emergency</p>
+            <p class="callout__lead"><strong>In an emergency, call 911.</strong> Do not use this website, email, or messages for urgent medical needs.</p>
+          </aside>
+
+          <section class="section" id="licensing">
+            <div class="head"><h2>Our physician and licensing.</h2><p class="head__sub">Business and Professions Code section 680.5.</p></div>
+            <div class="cards">
+              <div>
+                <h3>Julian Marrack, M.D.</h3>
+                <ul>
+                  <li>Physician and surgeon, licensed in California [Placeholder: licence number]</li>
+                  <li>Highest degree: Doctor of Medicine (M.D.)</li>
+                  <li>[Placeholder: board certification and certifying board]</li>
+                </ul>
+                <p class="fineprint">A fictional physician for this prototype.</p>
+              </div>
+              <div>
+                <h3>Notice to patients</h3>
+                <p>Medical doctors are licensed and regulated by the Medical Board of California. To check up on a license or to file a complaint go to <a class="link" href="https://www.mbc.ca.gov/licensing/Notice-to-Consumers.aspx">www.mbc.ca.gov</a>, email: licensecheck@mbc.ca.gov, or call (800) 633-2322.</p>
+                <p class="fineprint">16 CCR 1355.4. The Board's QR code is added at launch, and the notice is also posted in the office.</p>
+              </div>
+              <div>
+                <h3>Practice name</h3>
+                <p>Corriveen Private Medicine is the trading name of [Placeholder: professional medical corporation], under Fictitious Name Permit [Placeholder: number] issued by the Medical Board of California.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="membership-terms">
+            <div class="head"><h2>Membership terms.</h2></div>
+            <div class="x-faq">
+              <details id="not-insurance"><summary>Membership is not insurance</summary><p>Membership is a fee for access to the practice and the services listed in your agreement. It is not health insurance, does not pay for hospital, specialist, emergency, laboratory, imaging, or pharmacy costs, and does not meet any requirement to hold health coverage. Keep comprehensive health insurance.</p></details>
+              <details id="fees"><summary>What the fee covers</summary><p>[Placeholder: annual fee, what it includes, what is billed separately, and how renewals work.] The full terms are in the membership agreement each household signs before joining.</p></details>
+              <details id="cancellation"><summary>Cancellation and refunds</summary><p>[Placeholder: notice period, pro rata refund policy, and how either party may end membership.] We help any departing member transfer records and find a new doctor.</p></details>
+              <details id="medicare"><summary>Medicare</summary><p>[Placeholder: whether Dr. Marrack has opted out of Medicare and uses private contracts, or participates in Medicare. If he participates, the membership fee does not pay for any service Medicare covers.]</p></details>
+              <details id="good-faith-estimate"><summary>Your right to a Good Faith Estimate</summary><p>You have the right to receive a Good Faith Estimate explaining how much your medical care will cost. If you do not have insurance or are not using insurance, we must give you an estimate of expected charges for scheduled items and services, in writing, before your visit. If you receive a bill at least $400 more than your estimate, you can dispute it. For more information, visit cms.gov/nosurprises or call 1-800-985-3059.</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="privacy">
+            <div class="head"><h2>Privacy.</h2></div>
+            <div class="x-faq">
+              <details id="privacy-practices"><summary>Notice of Privacy Practices</summary><p>Our Notice of Privacy Practices explains how we use and share your medical information, your rights under HIPAA and California's Confidentiality of Medical Information Act, and how to raise a concern. [Placeholder: full notice, available here and at the practice, with its effective date.]</p></details>
+              <details id="website-privacy"><summary>Website privacy policy</summary><p>This website collects only what you choose to send us, such as your name, contact details, and reason for enquiring. We use it to respond to you and do not sell or share it for advertising. We do not place advertising or tracking pixels on any page with a form or health information. Our site does not respond to browser Do Not Track signals because it does not track you across other sites. You may ask us to see, correct, or delete what you sent. [Placeholder: privacy contact and effective date.] In this prototype, nothing is sent or saved.</p></details>
+              <details id="communications"><summary>Email, text, and video</summary><p>Standard email and text messages are not fully secure. We send health information only through our secure member messaging unless you ask otherwise in writing. We text you only if you agree, and you can reply STOP at any time. Video visits need your consent, recorded in your chart, and are available while you are physically in California unless your doctor is licensed where you are.</p></details>
+              <details id="ai"><summary>Use of artificial intelligence</summary><p>The welcome video presenter on this site is AI-generated. If we ever use generative AI to write a message about your health that no clinician has reviewed, the message will say so and tell you how to reach a person at the practice.</p></details>
+            </div>
+          </section>
+
+          <section class="section" id="website-terms">
+            <div class="head"><h2>Website terms and access.</h2></div>
+            <div class="x-faq">
+              <details id="terms"><summary>Website terms and medical information</summary><p>Information on this website is general and is not medical advice. Using the site, sending an enquiry, or booking an introductory call does not create a doctor-patient relationship; that begins only once you have joined and had your first visit. We make no promise of particular outcomes.</p></details>
+              <details id="accessibility"><summary>Accessibility</summary><p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, level AA. If anything on this site is hard to use, tell us and we will help you another way. [Placeholder: accessibility contact.]</p></details>
+              <details id="nondiscrimination"><summary>Nondiscrimination</summary><p>We do not discriminate on the basis of race, color, national origin, age, disability, sex, sexual orientation, or gender identity. [Placeholder: full Section 1557 notice and language assistance taglines, required only if the practice receives federal funds such as Medicare.]</p></details>
+            </div>
+          </section>
+
+          <section class="section">
+            <p class="fineprint">Prototype: Corriveen is a fictional practice and not a medical provider. All names, numbers, and credentials are invented. This sample wording is not legal advice.</p>
+          </section>
+        </div>
       </main>
 
       <footer class="foot">
         <p class="x-banner x-foot-banner"><strong>Prototype: fictional practice, not a medical provider.</strong> All names, addresses, numbers, and credentials are invented. No patient stories, reviews, or medical claims.</p>
-        <p>Corriveen Private Medicine</p>
+        <p><strong>In an emergency, call 911.</strong></p>
+        <p>Corriveen Private Medicine. Julian Marrack, M.D., Internal medicine, [Placeholder: board certification]. Medical doctors are licensed and regulated by the Medical Board of California: <a href="https://www.mbc.ca.gov/licensing/Notice-to-Consumers.aspx">mbc.ca.gov</a>, (800) 633-2322. Membership is not insurance.</p>
+        <nav aria-label="Legal">
+          <a href="#legal">Legal and notices</a>
+          <a href="#privacy-practices">Notice of Privacy Practices</a>
+          <a href="#website-privacy">Website privacy</a>
+          <a href="#good-faith-estimate">Good Faith Estimate</a>
+          <a href="#terms">Terms</a>
+          <a href="#accessibility">Accessibility</a>
+          <a href="#nondiscrimination">Nondiscrimination</a>
+        </nav>
         <nav aria-label="Pages">
           <a href="#home">Home</a>
           <a href="#membership">Membership</a>
@@ -680,6 +765,7 @@
           setMenu(false);
           var t = view.getAttribute("data-title");
           doc.title = name === "home" ? t : t + " · Corriveen Private Medicine";
+          if (target && target.tagName === "DETAILS") target.open = true;
           if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
           else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
           if (!first) { var h = view.querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
