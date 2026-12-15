@@ -82,6 +82,14 @@
       .x-chat__form input { flex: 1; min-width: 0; min-height: var(--tap); padding: 0 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); }
       .x-chat__form .x-cta { min-height: var(--tap); padding: 0 16px; font: var(--type-label); }
       .x-chat .fineprint { padding: 0 18px 12px; }
+      .x-video { display: block; width: 100%; height: auto; aspect-ratio: 1264 / 720; border-radius: var(--r-xl); background: var(--fill-tertiary); }
+      .x-video-wrap { position: relative; }
+      .x-video-poster { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r-xl); overflow: hidden; }
+      .x-video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .x-video-poster[hidden] { display: none; }
+      .x-video-play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: var(--r-pill); background: var(--mat-regular); backdrop-filter: blur(var(--hark-blur)); -webkit-backdrop-filter: blur(var(--hark-blur)); box-shadow: var(--hark-shadow); }
+      .x-video-play::after { content: ""; position: absolute; left: 26px; top: 21px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--text-primary); }
+      .x-video-poster:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
     </style>
   </head>
   <body>
@@ -121,6 +129,23 @@
               <p class="callout__lead"><strong>It begins with a private call.</strong> Then a meeting with Dr. Marrack.</p>
               <a class="btn" href="#contact">Request an introductory call</a>
             </aside>
+          </section>
+
+          <section class="section" id="welcome">
+            <div class="head">
+              <h2>A welcome from Clare, our practice nurse</h2>
+              <p class="head__sub">Fifteen seconds on how the practice works.</p>
+            </div>
+            <figure class="band">
+              <div class="x-video-wrap">
+                <video class="x-video" id="welcome-video" src="corriveen_welcome.mp4" width="1264" height="720" controls playsinline preload="metadata" aria-label="Welcome video from Clare, practice nurse"></video>
+                <button class="x-video-poster" type="button" aria-label="Play the welcome video from Clare">
+                  <img src="corriveen_welcome_poster.jpg" alt="" />
+                  <span class="x-video-play" aria-hidden="true"></span>
+                </button>
+              </div>
+              <figcaption>AI-generated presenter for this prototype.</figcaption>
+            </figure>
           </section>
 
           <section class="section">
@@ -602,6 +627,21 @@
     </div>
 
     <script src="hark.js"></script>
+    <script>
+      (function () {
+        var v = document.getElementById("welcome-video");
+        if (!v) return;
+        var p = v.parentNode.querySelector(".x-video-poster");
+        p.addEventListener("click", function () {
+          p.hidden = true;
+          try {
+            var r = v.play();
+            if (r && r.catch) r.catch(function () { v.focus(); });
+          } catch (e) { v.focus(); }
+        });
+        v.addEventListener("play", function () { p.hidden = true; });
+      })();
+    </script>
     <script>
       (function () {
         "use strict";
