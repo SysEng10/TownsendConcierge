@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corriveen Private Medicine</title>
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      body { padding-bottom: 72px; }
+      .x-banner { padding: 8px 16px; border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-secondary); font: var(--type-caption); text-align: center; }
+      .x-banner strong { color: var(--text-primary); font-weight: var(--weight-medium); }
+      .x-foot-banner { flex: 1 1 100%; border-radius: var(--r-m); text-align: left; }
+
+      /* top menu, after the nav component's segment track */
+      .x-brand { flex: none; padding: 8px 14px; border-radius: var(--r-pill); background: var(--fill-segment); color: var(--text-primary-on); font: var(--type-label); text-decoration: none; white-space: nowrap; }
+      .x-menu { display: flex; border-radius: var(--r-pill); background: var(--fill-segment); }
+      .x-menu a { flex: none; padding: 8px 12px; border-radius: var(--r-pill); font: var(--type-label); color: var(--text-secondary-on); text-decoration: none; white-space: nowrap; }
+      .x-menu a:hover { color: var(--text-primary-on); }
+      .x-menu a[aria-current="page"] { background: var(--fill-primary-on); color: var(--text-primary); }
+      .x-menu-btn { display: none; flex: none; min-height: var(--tap); padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
+      @media (max-width: 899px) {
+        .nav { justify-self: stretch; justify-content: space-between; }
+        .x-brand { min-height: var(--tap); display: flex; align-items: center; }
+        .x-menu-btn { display: block; margin-left: auto; }
+        .x-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: 6px; border-radius: var(--r-l); box-shadow: var(--hark-shadow); }
+        .nav.is-open .x-menu { display: flex; }
+        .x-menu a { display: flex; align-items: center; min-height: var(--tap); padding: 0 16px; }
+      }
+
+      /* the primary call to action, after the kit's primary capsule */
+      .x-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary); color: var(--text-primary-on); font: var(--type-body-strong); text-decoration: none; cursor: pointer; transition: box-shadow var(--dur-quick) ease; }
+      .x-cta:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      .x-cta:disabled { background: var(--fill-tertiary); color: var(--text-secondary); cursor: not-allowed; box-shadow: none; }
+
+      /* forty households */
+      .x-houses { margin: 0; padding: 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-houses__grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(8px, 2vw, 18px); max-width: 560px; }
+      .x-houses svg { width: 100%; height: auto; color: var(--text-primary); }
+      .x-houses figcaption { margin-top: 16px; font: var(--type-small); color: var(--text-secondary); }
+
+      /* inquiry form */
+      .x-form { display: grid; gap: 24px; max-width: 760px; padding: 24px; border-radius: var(--r-m); background: var(--fill-tertiary); }
+      .x-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+      .x-form legend { padding: 0; margin-bottom: 10px; font: var(--type-body-strong); }
+      .x-step { display: block; margin-bottom: 2px; font: var(--type-caption); color: var(--text-secondary); }
+      .x-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-choice { position: relative; display: inline-flex; }
+      .x-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+      .x-choice span { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); font: var(--type-label); }
+      .x-choice input:checked + span { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
+      .x-choice input:focus-visible + span { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
+      .x-form__note { margin-top: 10px; font: var(--type-small); color: var(--text-secondary); }
+      .x-form__msg { font: var(--type-small); color: var(--fill-system-red); }
+      .x-confirm { max-width: 760px; padding: 24px; border-radius: var(--r-m); border: 1px solid var(--stroke-primary); display: grid; gap: 14px; justify-items: start; }
+      .x-confirm p { font: var(--type-heading); }
+
+      /* common questions */
+      .x-faq { max-width: 760px; border-top: 1px solid var(--stroke-secondary); }
+      .x-faq details { border-bottom: 1px solid var(--stroke-secondary); }
+      .x-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--tap); padding: 12px 0; font: var(--type-body-strong); cursor: pointer; list-style: none; }
+      .x-faq summary::-webkit-details-marker { display: none; }
+      .x-faq summary::after { content: "+"; color: var(--text-secondary); font: var(--type-heading); }
+      .x-faq details[open] summary::after { content: "\2212"; }
+      .x-faq details p { padding: 0 0 16px; color: var(--text-secondary); }
+
+      /* scripted chat */
+      .x-chat-btn { position: fixed; right: 16px; bottom: 16px; z-index: 30; box-shadow: var(--hark-shadow); }
+      .x-chat { position: fixed; right: 16px; bottom: 76px; z-index: 30; width: min(380px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 110px)); display: flex; flex-direction: column; border-radius: var(--r-l); border: 1px solid var(--stroke-primary); background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); box-shadow: var(--hark-shadow); overflow: hidden; }
+      .x-chat[hidden], .x-view[hidden], .x-form[hidden], .x-confirm[hidden] { display: none; }
+      .x-chat__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 8px 8px 18px; border-bottom: 1px solid var(--stroke-secondary); font: var(--type-label); }
+      .x-chat__close { width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; background: transparent; color: var(--text-primary); font: var(--type-heading); cursor: pointer; }
+      .x-chat__close:hover { background: var(--hover-wash); }
+      .x-chat__log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+      .x-msg { max-width: 88%; padding: 10px 14px; border-radius: var(--r-m); background: var(--fill-tertiary); font: var(--type-small); }
+      .x-msg--me { align-self: flex-end; background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-msg .x-choices { margin-top: 10px; gap: 6px; }
+      .x-topic { min-height: 36px; padding: 0 12px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-tag); cursor: pointer; }
+      .x-topic:hover { box-shadow: inset 0 0 0 100px var(--hover-wash); }
+      @media (pointer: coarse) { .x-topic { min-height: var(--tap); } }
+      .x-chat__form { display: flex; gap: 8px; padding: 12px 12px 6px; border-top: 1px solid var(--stroke-secondary); }
+      .x-chat__form input { flex: 1; min-width: 0; min-height: var(--tap); padding: 0 14px; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); }
+      .x-chat__form .x-cta { min-height: var(--tap); padding: 0 16px; font: var(--type-label); }
+      .x-chat .fineprint { padding: 0 18px 12px; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="x-house" viewBox="0 0 24 24"><path fill="currentColor" d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z" /></symbol>
+    </svg>
+    <div class="page" id="top">
+      <p class="x-banner"><strong>Prototype:</strong> fictional practice, not a medical provider.</p>
+      <header class="nav glass" id="x-nav">
+        <a class="x-brand" href="#home">Corriveen</a>
+        <button class="x-menu-btn" id="x-menu-btn" type="button" aria-expanded="false" aria-controls="x-menu">Menu</button>
+        <nav class="x-menu" id="x-menu" aria-label="Pages">
+          <a href="#home" data-view="home">Home</a>
+          <a href="#membership" data-view="membership">Membership</a>
+          <a href="#services" data-view="services">Services</a>
+          <a href="#travel" data-view="travel">Travel</a>
+          <a href="#family-offices" data-view="family-offices">Family offices</a>
+          <a href="#doctor" data-view="doctor">Our doctor</a>
+          <a href="#contact" data-view="contact">Contact</a>
+          <a href="#login" data-view="login">Member login</a>
+        </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"></button>
+      </header>
+
+      <main class="main">
+        <!-- HOME -->
+        <div class="main x-view" data-view="home" data-title="Corriveen Private Medicine">
+          <section class="hero">
+            <img class="hero__img" src="corriveen_hero.jpg" alt="A private consulting room in a coastal residence at golden hour" />
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Corriveen Private Medicine</p>
+              <h1 tabindex="-1">One doctor. Forty households.</h1>
+              <p class="hero__sub">Personal attention, continuity, and discretion, from a doctor who knows your household.</p>
+            </div>
+            <aside class="callout" aria-label="Begin">
+              <p class="callout__head">Membership by introduction</p>
+              <p class="callout__lead"><strong>It begins with a private call.</strong> Then a meeting with Dr. Marrack.</p>
+              <a class="btn" href="#contact">Request an introductory call</a>
+            </aside>
+          </section>
+
+          <section class="section">
+            <div class="head">
+              <h2>A practice kept deliberately small.</h2>
+              <p class="head__sub">One doctor for forty households: personal attention, continuity, and discretion.</p>
+            </div>
+            <figure class="x-houses">
+              <div class="x-houses__grid" role="img" aria-label="Forty house icons in a grid of five rows of eight">
+                <svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg>
+                <svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg>
+                <svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg>
+                <svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg>
+                <svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg><svg viewBox="0 0 24 24"><use href="#x-house" /></svg>
+              </div>
+              <figcaption>Each doctor cares for no more than forty households, then a waiting list.</figcaption>
+            </figure>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Three things members come for.</h2></div>
+            <div class="cards">
+              <div><h3>Direct access</h3><p>To your doctor, day or night.</p></div>
+              <div><h3>Care that travels</h3><p>With you, across homes and time zones.</p></div>
+              <div><h3>Privacy you control</h3><p>Adult by adult.</p></div>
+            </div>
+          </section>
+
+          <section class="section" id="access">
+            <div class="head">
+              <p class="head__eyebrow">Sample access settings</p>
+              <h2>Each adult controls their own record and decides who sees what.</h2>
+              <p class="head__sub">One member's settings, as an example.</p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">Permission</th><th scope="col">Spouse</th><th scope="col">Assistant</th><th scope="col">Family office</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Arrange visits</th><td>Yes</td><td>Yes</td><td class="muted">No</td></tr>
+                  <tr><th scope="row">See travel plans</th><td>Yes</td><td>Yes</td><td class="muted">No</td></tr>
+                  <tr><th scope="row">View invoices</th><td>Yes</td><td class="muted">No</td><td>Yes</td></tr>
+                  <tr><th scope="row">Read health record</th><td>Yes</td><td class="muted">No</td><td class="muted">No</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Your doctor is Dr. Julian Marrack.</h2></div>
+            <div class="prose">
+              <p>An internal medicine physician who chose a small practice so he could know each household well. Unhurried, preventive and plain-spoken.</p>
+              <p><a class="link" href="#doctor">Meet Dr. Marrack</a></p>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Who answers at night.</h2></div>
+            <div class="cards">
+              <div><h3>Dr. Marrack</h3><p>On the same direct number, nights, weekends and holidays.</p></div>
+              <div><h3>Dr. Tobin Ellery</h3><p>When Dr. Marrack is away. Members meet him in their first year.</p></div>
+            </div>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- MEMBERSHIP -->
+        <div class="main x-view" data-view="membership" data-title="Membership">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Membership</p>
+              <h1 tabindex="-1">One household, one doctor, one yearly fee.</h1>
+              <p class="hero__sub">Adults only. One doctor with a named backup, up to forty households, then a waiting list.</p>
+            </div>
+          </section>
+
+          <section class="stats">
+            <div class="stat"><span class="stat__fig">$85,000</span><span class="stat__label">A year, sample fee</span></div>
+            <div class="stat"><span class="stat__fig">4</span><span class="stat__label">Adults covered in one household, at most</span></div>
+            <div class="stat"><span class="stat__fig">40</span><span class="stat__label">Households per doctor, at most</span></div>
+          </section>
+          <p class="fineprint">The fee is an invented sample figure.</p>
+
+          <section class="section">
+            <div class="head"><h2>The first year, month by month.</h2></div>
+            <ol class="timeline">
+              <li><p class="timeline__when">Week 1</p><div class="timeline__what">A private call, then a meeting with Dr. Marrack.</div></li>
+              <li><p class="timeline__when">Weeks 2 to 4</p><div class="timeline__what">Past records gathered, with your permission.</div></li>
+              <li><p class="timeline__when">Month 2</p><div class="timeline__what">A physical for each adult.</div></li>
+              <li><p class="timeline__when">Month 3</p><div class="timeline__what">A written care plan, and a meeting with Dr. Ellery.</div></li>
+              <li><p class="timeline__when">Months 4 to 11</p><div class="timeline__what">Regular check-ins, plus care whenever needed.</div></li>
+              <li><p class="timeline__when">Month 12</p><div class="timeline__what">A review of the year, and a plan for the next.</div></li>
+            </ol>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>What the fee covers, and what it does not.</h2></div>
+            <div class="cards">
+              <div>
+                <h3>Included</h3>
+                <ul>
+                  <li>Direct phone access to a doctor, day or night</li>
+                  <li>Same-day or next-day visits</li>
+                  <li>An extended annual physical for each adult</li>
+                  <li>Home visits within the local area</li>
+                  <li>Travel planning and support</li>
+                  <li>Specialist coordination</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Billed separately</h3>
+                <ul>
+                  <li>Hospital care and emergency services</li>
+                  <li>Specialist fees</li>
+                  <li>Laboratory tests and imaging</li>
+                  <li>Medication</li>
+                  <li>Visits outside the local area</li>
+                  <li>Medical evacuation</li>
+                </ul>
+              </div>
+            </div>
+            <aside class="callout" aria-label="Insurance">
+              <p class="callout__head">Insurance</p>
+              <p class="callout__lead"><strong>Membership is not health insurance and does not replace it.</strong> Members keep their own coverage.</p>
+            </aside>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="main x-view" data-view="services" data-title="Services">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Services</p>
+              <h1 tabindex="-1">Six ways we look after a household.</h1>
+              <p class="hero__sub">Each one arranged by the doctor who already knows you.</p>
+            </div>
+          </section>
+          <section class="section">
+            <div class="cards">
+              <div><h3>Annual physical</h3><p>Extended and unhurried, for each adult.</p></div>
+              <div><h3>Preventive care</h3><p>An ongoing plan, reviewed through the year.</p></div>
+              <div><h3>Prompt visits</h3><p>Same-day or next-day: at the practice, at home locally, or by video.</p></div>
+              <div><h3>Travel and multiple homes</h3><p>Care planned around where you will be.</p><p><a class="link" href="#travel">How travel works</a></p></div>
+              <div><h3>Specialist coordination</h3><p>We find specialists, arrange appointments, and review results with you.</p></div>
+              <div><h3>Working with a family office</h3><p>Logistics shared, records kept private.</p><p><a class="link" href="#family-offices">Family offices</a></p></div>
+            </div>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- TRAVEL -->
+        <div class="main x-view" data-view="travel" data-title="Travel">
+          <section class="hero">
+            <img class="hero__img" src="corriveen_travel.jpg" alt="A private jet cabin with a medical travel kit" />
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Travel</p>
+              <h1 tabindex="-1">Care that travels with you.</h1>
+              <p class="hero__sub">Across homes and time zones, before, during and after each trip.</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Every trip, in three parts.</h2></div>
+            <div class="steps">
+              <article class="step">
+                <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Before</p></div>
+                <div>
+                  <h3>Plan the trip</h3>
+                  <ul>
+                    <li>A review of the trip</li>
+                    <li>Vaccination advice</li>
+                    <li>A health summary to carry</li>
+                    <li>Local doctors and hospitals for each stop</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step">
+                <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">During</p></div>
+                <div>
+                  <h3>Stay in reach</h3>
+                  <ul>
+                    <li>Phone or video access, day or night</li>
+                    <li>Introductions to local doctors</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="step">
+                <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">After</p></div>
+                <div>
+                  <h3>Close the loop</h3>
+                  <ul>
+                    <li>Records collected</li>
+                    <li>A follow-up</li>
+                    <li>An updated care plan</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Good to know before you leave.</h2></div>
+            <aside class="callout" aria-label="Emergencies abroad">
+              <p class="callout__head">Emergencies abroad</p>
+              <p class="callout__lead"><strong>Call the local emergency number first,</strong> then the practice.</p>
+            </aside>
+            <div class="cards">
+              <div><h3>Not included</h3><p>Medical evacuation, which needs separate cover.</p></div>
+              <div><h3>Several homes</h3><p>A local doctor and hospital noted for each residence.</p></div>
+            </div>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- FAMILY OFFICES -->
+        <div class="main x-view" data-view="family-offices" data-title="Family offices">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Family offices</p>
+              <h1 tabindex="-1">Your office handles logistics. Your health stays yours.</h1>
+              <p class="hero__sub">Staff see only what each member permits. Nothing clinical is shared by default.</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>A clear line between logistics and the record.</h2></div>
+            <div class="cards">
+              <div>
+                <h3>What the office can do</h3>
+                <p class="sub">When the member allows it.</p>
+                <ul>
+                  <li>Arrange visits</li>
+                  <li>Share travel plans</li>
+                  <li>Receive invoices</li>
+                  <li>Coordinate logistics</li>
+                </ul>
+              </div>
+              <div>
+                <h3>What stays with the client</h3>
+                <ul>
+                  <li>The health record</li>
+                  <li>Diagnoses and results</li>
+                  <li>Every permission decision</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>How access is managed.</h2></div>
+            <div class="cards">
+              <div><h3>Permission</h3><p>Each adult grants and withdraws access in their own settings.</p><p><a class="link" href="#access">See sample settings</a></p></div>
+              <div><h3>Confidentiality</h3><p>Staff see only what they are permitted. Nothing clinical is shared by default.</p></div>
+              <div><h3>Changes of staff</h3><p>Access is tied to the named person and removed the day they leave. The member approves any replacement.</p></div>
+            </div>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- OUR DOCTOR -->
+        <div class="main x-view" data-view="doctor" data-title="Our doctor">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Our doctor</p>
+              <h1 tabindex="-1">Dr. Julian Marrack</h1>
+              <p class="hero__sub">Internal medicine. A fictional physician for this prototype.</p>
+            </div>
+          </section>
+          <figure class="band">
+            <img src="corriveen_doctor.jpg" alt="Portrait of Dr. Julian Marrack, a fictional physician" />
+            <figcaption>Dr. Julian Marrack (fictional)</figcaption>
+          </figure>
+
+          <section class="section">
+            <div class="head"><h2>He chose a small practice to know each household well.</h2></div>
+            <div class="cards">
+              <div>
+                <h3>Approach to care</h3>
+                <ul>
+                  <li>Unhurried</li>
+                  <li>Preventive</li>
+                  <li>Plain-spoken</li>
+                  <li>Coordinates specialists rather than replacing them</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Credentials</h3>
+                <ul>
+                  <li>[Placeholder: medical school]</li>
+                  <li>[Placeholder: residency]</li>
+                  <li>[Placeholder: board certification]</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>After-hours and backup cover.</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">When</th><th scope="col">Who answers</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Weekdays <small>8:30 am to 5:00 pm</small></th><td>Dr. Marrack or the practice</td></tr>
+                  <tr><th scope="row">Nights, weekends, and holidays</th><td>Dr. Marrack, on the same direct number</td></tr>
+                  <tr><th scope="row">When Dr. Marrack is away</th><td>Dr. Tobin Ellery, a fictional backup doctor whom members meet in their first year</td></tr>
+                  <tr class="is-highlight"><th scope="row">In an emergency</th><td>911 first, or the local emergency number abroad; then the practice</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="main x-view" data-view="contact" data-title="Contact">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Contact</p>
+              <h1 tabindex="-1">Request an introductory call.</h1>
+              <p class="hero__sub">Four short questions, all multiple choice. We discuss the rest on the call.</p>
+            </div>
+          </section>
+
+          <aside class="callout" aria-label="Emergency">
+            <p class="callout__head">Emergency</p>
+            <p class="callout__lead"><strong>In an emergency, call 911.</strong> Abroad, call the local emergency number first.</p>
+          </aside>
+
+          <section class="section" id="inquiry">
+            <div class="head"><h2>Sample inquiry.</h2><p class="head__sub">A prototype form: nothing is sent or saved.</p></div>
+            <form class="x-form" id="x-form" novalidate>
+              <fieldset>
+                <legend><span class="x-step">Step 1</span>Who is this for?</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="for" value="household" /><span>My household</span></label>
+                  <label class="x-choice"><input type="radio" name="for" value="client" /><span>On behalf of a client</span></label>
+                </div>
+              </fieldset>
+              <fieldset id="x-route-household" hidden>
+                <legend><span class="x-step">Step 2</span>Who would the care be for?</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="who" value="self" /><span>Myself</span></label>
+                  <label class="x-choice"><input type="radio" name="who" value="couple" /><span>Myself and a spouse or partner</span></label>
+                  <label class="x-choice"><input type="radio" name="who" value="four" /><span>Up to four adults in my household</span></label>
+                </div>
+              </fieldset>
+              <fieldset id="x-route-client" hidden>
+                <legend><span class="x-step">Step 2</span>Your role</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="role" value="office" /><span>Family office</span></label>
+                  <label class="x-choice"><input type="radio" name="role" value="cos" /><span>Chief of staff</span></label>
+                  <label class="x-choice"><input type="radio" name="role" value="pa" /><span>Personal assistant</span></label>
+                  <label class="x-choice"><input type="radio" name="role" value="adviser" /><span>Other adviser</span></label>
+                </div>
+                <p class="x-form__note">Please do not name your client. We will discuss details on the call.</p>
+              </fieldset>
+              <fieldset id="x-route-common" hidden>
+                <legend><span class="x-step">Step 3</span>What matters most?</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="matters" value="access" /><span>Access day or night</span></label>
+                  <label class="x-choice"><input type="radio" name="matters" value="travel" /><span>Travel and several homes</span></label>
+                  <label class="x-choice"><input type="radio" name="matters" value="privacy" /><span>Privacy and control</span></label>
+                  <label class="x-choice"><input type="radio" name="matters" value="specialists" /><span>Specialist coordination</span></label>
+                </div>
+              </fieldset>
+              <fieldset id="x-route-time" hidden>
+                <legend><span class="x-step">Step 4</span>Best time to call</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="time" value="morning" /><span>Weekday morning</span></label>
+                  <label class="x-choice"><input type="radio" name="time" value="afternoon" /><span>Weekday afternoon</span></label>
+                  <label class="x-choice"><input type="radio" name="time" value="evening" /><span>Evening</span></label>
+                </div>
+              </fieldset>
+              <p class="x-form__msg" id="x-form-msg" role="alert" hidden>Please choose an answer for each question.</p>
+              <div><button class="x-cta" type="submit">Request an introductory call</button></div>
+            </form>
+            <div class="x-confirm" id="x-confirm" role="status" hidden>
+              <p>Thank you. This is a prototype, so nothing was sent or saved.</p>
+              <button class="btn" type="button" id="x-again">Start again</button>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="head"><h2>Where to find us.</h2></div>
+            <div class="cards">
+              <div><h3>Address</h3><p>1 Sample Lane, Suite 100, Sample City</p><p class="fineprint">A fictional address.</p></div>
+              <div><h3>Hours</h3><ul><li>Weekdays, 8:30 am to 5:00 pm</li><li>At all other times, the doctor is available to members by phone</li></ul></div>
+            </div>
+          </section>
+
+          <section class="section" id="faq">
+            <div class="head"><h2>Common questions.</h2></div>
+            <div class="x-faq">
+              <details><summary>Is this insurance?</summary><p>No. Membership does not replace health insurance; keep your own coverage.</p></details>
+              <details><summary>Do you see children?</summary><p>Adults only, for now.</p></details>
+              <details><summary>Is medical evacuation included?</summary><p>No. It needs separate cover.</p></details>
+              <details><summary>How many households per doctor?</summary><p>Up to forty, then a waiting list.</p></details>
+            </div>
+          </section>
+        </div>
+
+        <!-- MEMBER LOGIN -->
+        <div class="main x-view" data-view="login" data-title="Member login">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Member login</p>
+              <h1 tabindex="-1">The member area.</h1>
+              <p class="hero__sub">Preview only. There is no login in this prototype.</p>
+            </div>
+          </section>
+
+          <aside class="callout" aria-label="Emergency">
+            <p class="callout__head">Emergency</p>
+            <p class="callout__lead"><strong>In an emergency, call 911.</strong> Abroad, call the local emergency number first.</p>
+          </aside>
+
+          <section class="section">
+            <div class="head"><h2>What members could do after signing in.</h2></div>
+            <div class="cards">
+              <div>
+                <h3>Visits and questions</h3>
+                <ul>
+                  <li>Arrange, change, or cancel a visit at the practice, at home, or by video</li>
+                  <li>Send Dr. Marrack a non-urgent question and share documents</li>
+                  <li>Follow referrals and specialist appointments</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Records and medication</h3>
+                <ul>
+                  <li>Read visit notes, explained test results, and the care plan</li>
+                  <li>See current medication and request a refill for the doctor to review</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Travel and account</h3>
+                <ul>
+                  <li>Share travel plans and download a health summary</li>
+                  <li>View invoices, renewal dates, and household details</li>
+                </ul>
+              </div>
+            </div>
+            <p>Who sees what is set by each adult. <a class="link" href="#access">See the sample access settings</a></p>
+            <div class="links"><button class="x-cta" type="button" disabled>Sign in (not available in prototype)</button></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <p class="x-banner x-foot-banner"><strong>Prototype: fictional practice, not a medical provider.</strong> All names, addresses, numbers, and credentials are invented. No patient stories, reviews, or medical claims.</p>
+        <p>Corriveen Private Medicine</p>
+        <nav aria-label="Pages">
+          <a href="#home">Home</a>
+          <a href="#membership">Membership</a>
+          <a href="#services">Services</a>
+          <a href="#travel">Travel</a>
+          <a href="#family-offices">Family offices</a>
+          <a href="#doctor">Our doctor</a>
+          <a href="#contact">Contact</a>
+          <a href="#login">Member login</a>
+        </nav>
+      </footer>
+    </div>
+
+    <button class="x-cta x-chat-btn" id="x-chat-btn" type="button" aria-expanded="false" aria-controls="x-chat">Ask a question</button>
+    <div class="x-chat" id="x-chat" role="dialog" aria-label="Questions about Corriveen" hidden>
+      <div class="x-chat__head">
+        <span>Questions about Corriveen</span>
+        <button class="x-chat__close" id="x-chat-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="x-chat__log" id="x-chat-log" aria-live="polite"></div>
+      <form class="x-chat__form" id="x-chat-form" autocomplete="off">
+        <input id="x-chat-input" type="text" aria-label="Your question" placeholder="Ask about fees, travel, privacy…" />
+        <button class="x-cta" type="submit">Ask</button>
+      </form>
+      <p class="fineprint">Scripted answers only. Nothing is sent or saved.</p>
+    </div>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var doc = document;
+
+        /* Hash routing between the page views */
+        var views = [].slice.call(doc.querySelectorAll(".x-view"));
+        var names = views.map(function (v) { return v.getAttribute("data-view"); });
+        var nav = doc.getElementById("x-nav"), menuBtn = doc.getElementById("x-menu-btn");
+        var menuLinks = [].slice.call(doc.querySelectorAll("#x-menu a"));
+        function setMenu(open) {
+          nav.classList.toggle("is-open", open);
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          menuBtn.textContent = open ? "Close" : "Menu";
+        }
+        menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+        doc.addEventListener("click", function (e) { if (!nav.contains(e.target)) setMenu(false); });
+
+        function route(first) {
+          var hash = decodeURIComponent(location.hash.slice(1)) || "home";
+          var name = names.indexOf(hash) > -1 ? hash : null, target = null;
+          if (!name) {
+            var el = doc.getElementById(hash), v = el && el.closest(".x-view");
+            if (v) { name = v.getAttribute("data-view"); target = el; } else name = "home";
+          }
+          var view;
+          views.forEach(function (v) {
+            var on = v.getAttribute("data-view") === name;
+            v.hidden = !on;
+            if (on) view = v;
+          });
+          menuLinks.forEach(function (a) {
+            if (a.getAttribute("data-view") === name) a.setAttribute("aria-current", "page");
+            else a.removeAttribute("aria-current");
+          });
+          setMenu(false);
+          var t = view.getAttribute("data-title");
+          doc.title = name === "home" ? t : t + " · Corriveen Private Medicine";
+          if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+          else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          if (!first) { var h = view.querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
+        }
+        window.addEventListener("hashchange", function () { route(false); });
+        route(true);
+
+        /* Two-route inquiry form: nothing is sent or saved */
+        var form = doc.getElementById("x-form");
+        var hh = doc.getElementById("x-route-household"), cl = doc.getElementById("x-route-client");
+        var common = doc.getElementById("x-route-common"), time = doc.getElementById("x-route-time");
+        var msg = doc.getElementById("x-form-msg"), confirm = doc.getElementById("x-confirm");
+        function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ""; }
+        form.addEventListener("change", function () {
+          var f = val("for");
+          hh.hidden = f !== "household";
+          cl.hidden = f !== "client";
+          common.hidden = time.hidden = !f;
+          msg.hidden = true;
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = val("for"), second = f === "household" ? val("who") : f === "client" ? val("role") : "";
+          if (!f || !second || !val("matters") || !val("time")) { msg.hidden = false; return; }
+          form.hidden = true;
+          confirm.hidden = false;
+          confirm.querySelector("button").focus();
+        });
+        doc.getElementById("x-again").addEventListener("click", function () {
+          form.reset();
+          hh.hidden = cl.hidden = common.hidden = time.hidden = true;
+          confirm.hidden = true;
+          form.hidden = false;
+        });
+
+        /* Scripted chat assistant: keyword matching, nothing is sent or saved */
+        var EMERGENCY = "If this could be an emergency, call 911 now, or the local emergency number abroad.";
+        var topics = [
+          { id: "cost", chip: "Cost", re: /(\bcost|\bfee|\bprice|\bpricing|how much|expensive|afford|\$)/,
+            a: "The sample fee is $85,000 a year, covering up to four adults in one household. It is an invented figure for this prototype." },
+          { id: "insurance", chip: "Insurance", re: /(insur|medicare|coverage)/,
+            a: "Membership is not health insurance and does not replace it, Medicare included. Members keep their own coverage." },
+          { id: "included", chip: "What's included", re: /(includ|cover|what do i get|services|offer)/,
+            a: "Included: direct phone access to a doctor day or night, same-day or next-day visits, an extended annual physical for each adult, home visits within the local area, travel planning and support, and specialist coordination. Hospital care, specialist fees, tests and imaging, medication, visits outside the local area and medical evacuation are billed separately." },
+          { id: "office", chip: "Family offices", re: /(family office|office|assistant|chief of staff|staff|adviser|advisor)/,
+            a: "A family office, chief of staff or assistant can arrange visits, share travel plans, receive invoices and coordinate logistics, when the member allows it. The health record, diagnoses and results stay with the member." },
+          { id: "privacy", chip: "Privacy", re: /(privacy|private|access|who sees|who can see|confidential|discre|permission|record)/,
+            a: "Each adult controls their own record and decides who sees what. A spouse, assistant or family office sees only what that adult permits, and nothing clinical is shared by default." },
+          { id: "travel", chip: "Travel", re: /(travel|abroad|trip|overseas|flight|holiday home|homes|vaccin)/,
+            a: "Before a trip: a review, vaccination advice, a health summary to carry, and local doctors and hospitals for each stop. During it: phone or video access day or night. After: records collected, a follow-up and an updated care plan. Medical evacuation is not included and needs separate cover." },
+          { id: "doctor", chip: "The doctor", re: /(doctor|marrack|ellery|physician|backup|who is)/,
+            a: "Dr. Julian Marrack (fictional) is an internal medicine physician who chose a small practice to know each household well. When he is away, Dr. Tobin Ellery covers; members meet him in their first year.", link: ["#doctor", "Meet Dr. Marrack"] },
+          { id: "children", chip: "Children", re: /(child|children|kid|kids|paediatric|pediatric|son|daughter|baby|teen)/,
+            a: "Adults only, for now." },
+          { id: "night", chip: "After hours", re: /(after hours|after-hours|night|weekend|holiday|evening|24|late)/,
+            a: "At nights, weekends and holidays, members reach Dr. Marrack on the same direct number. When he is away, Dr. Tobin Ellery answers." },
+          { id: "hours", chip: "Opening hours", re: /(hours|open|opening|close|when are you)/,
+            a: "The practice is open weekdays, 8:30 am to 5:00 pm. At all other times, members reach the doctor by phone." },
+          { id: "join", chip: "Joining", re: /(join|sign up|signup|member|waiting list|waitlist|apply|enrol|enroll|start|call)/,
+            a: "Start by requesting an introductory call. Each doctor cares for up to forty households; after that there is a waiting list.", link: ["#contact", "Request an introductory call"] }
+        ];
+        var medical = /\b(pain|pains|painful|symptom|symptoms|chest|bleed|bleeding|blood|dose|dosage|medication advice|should i take|sick|ill|fever|emergency|hurt|hurts|injur\w*|breath\w*|faint\w*|dizzy|rash|vomit\w*|cough|headache|stroke|heart attack|allerg\w*|diagnos\w*|treat\w*)\b/;
+
+        var chat = doc.getElementById("x-chat"), chatBtn = doc.getElementById("x-chat-btn");
+        var log = doc.getElementById("x-chat-log"), chatForm = doc.getElementById("x-chat-form");
+        var input = doc.getElementById("x-chat-input");
+
+        function bubble(text, me) {
+          var m = doc.createElement("div");
+          m.className = "x-msg" + (me ? " x-msg--me" : "");
+          var p = doc.createElement("p");
+          p.textContent = text;
+          m.appendChild(p);
+          log.appendChild(m);
+          log.scrollTop = log.scrollHeight;
+          return m;
+        }
+        function chips(m) {
+          var row = doc.createElement("div");
+          row.className = "x-choices";
+          topics.forEach(function (t) {
+            var b = doc.createElement("button");
+            b.type = "button";
+            b.className = "x-topic";
+            b.textContent = t.chip;
+            b.addEventListener("click", function () { bubble(t.chip, true); answer(t); });
+            row.appendChild(b);
+          });
+          m.appendChild(row);
+          log.scrollTop = log.scrollHeight;
+        }
+        function answer(t) {
+          var m = bubble(t.a, false);
+          if (t.link) {
+            var p = doc.createElement("p");
+            p.style.marginTop = "8px";
+            var a = doc.createElement("a");
+            a.className = "link";
+            a.href = t.link[0];
+            a.textContent = t.link[1];
+            a.addEventListener("click", function () { if (window.matchMedia("(max-width: 599px)").matches) openChat(false); });
+            p.appendChild(a);
+            m.appendChild(p);
+          }
+          log.scrollTop = log.scrollHeight;
+        }
+        function reply(q) {
+          var s = " " + q.toLowerCase() + " ";
+          if (medical.test(s)) { bubble("I can't give medical advice here. " + EMERGENCY + " Otherwise, members can call Dr. Marrack directly.", false); return; }
+          for (var i = 0; i < topics.length; i++) if (topics[i].re.test(s)) { answer(topics[i]); return; }
+          chips(bubble("I'm not sure I understood. Try one of these:", false));
+        }
+        function openChat(open) {
+          chat.hidden = !open;
+          chatBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          chatBtn.textContent = open ? "Close questions" : "Ask a question";
+          if (open) {
+            if (!log.children.length) chips(bubble("Hello. I can answer common questions about Corriveen. Please don't enter personal or health information; nothing you type is sent or saved.", false));
+            input.focus();
+          } else chatBtn.focus();
+        }
+        chatBtn.addEventListener("click", function () { openChat(chat.hidden); });
+        doc.getElementById("x-chat-close").addEventListener("click", function () { openChat(false); });
+        doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chat.hidden) openChat(false); });
+        chatForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var q = input.value.trim();
+          if (!q) return;
+          input.value = "";
+          bubble(q, true);
+          reply(q);
+        });
+      })();
+    </script>
+  </body>
+</html>
