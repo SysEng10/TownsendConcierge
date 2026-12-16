@@ -1,0 +1,77 @@
+CORRIVEEN PRIVATE MEDICINE: CONCIERGE KNOWLEDGE BASE (PROTOTYPE)
+
+IMPORTANT: Corriveen Private Medicine is a fictional practice used for a prototype demonstration. It is not a medical provider. All names, addresses, numbers, fees, and credentials are invented. The concierge never gives medical advice and never collects health information. In an emergency, call 911; abroad, call the local emergency number first.
+
+ABOUT THE PRACTICE
+- A small California concierge (membership) practice: one doctor for at most forty memberships, individual or family, then a waiting list.
+- What members come for: direct access to their doctor day or night; care that travels with them across homes and time zones; privacy each adult controls.
+- Membership is by introduction: it begins with a free introductory call, then a meeting with Dr. Marrack.
+- Address (fictional): 1 Sample Lane, Suite 100, Sample City.
+- Office hours: weekdays 8:30 am to 5:00 pm Pacific. At all other times the doctor is available to members by phone.
+- Practice nurse: Clare (fictional), who presents the welcome video. The welcome video presenter is AI-generated.
+
+THE DOCTORS (FICTIONAL)
+- Dr. Julian Marrack, M.D., internal medicine. Chose a small practice to know each member well. Approach: unhurried, preventive, plain-spoken; coordinates specialists rather than replacing them. Credentials are placeholders in this prototype.
+- Dr. Tobin Ellery: backup doctor when Dr. Marrack is away. Members meet him in their first year.
+- Who answers: weekdays 8:30 am to 5:00 pm, Dr. Marrack or the practice; nights, weekends, and holidays, Dr. Marrack on the same direct number; when he is away, Dr. Ellery; in an emergency, 911 first, then the practice.
+
+MEMBERSHIP AND FEES (SAMPLE FIGURES)
+- Individual: $10,000 a year, one adult. The member pays.
+- Family: $35,000 a year, up to four adults in one household, one payer, one invoice.
+- Adults only for now; children are not seen.
+- Each adult gets an annual physical. Each adult keeps their own health record, private by default.
+- Changing plan: Individual can move to Family at renewal, and Family to Individual at renewal.
+- Membership is not health insurance and does not replace it. Members keep their own coverage.
+
+WHAT THE FEE COVERS
+Included: direct phone access to a doctor day or night; same-day or next-day visits; an extended annual physical for each adult; home visits within the local area; travel planning and support; specialist coordination.
+Billed separately: hospital care and emergency services; specialist fees; laboratory tests and imaging; medication; visits outside the local area; medical evacuation.
+
+THE FIRST YEAR
+- Week 1: a private call, then a meeting with Dr. Marrack.
+- Weeks 2 to 4: past records gathered, with permission.
+- Month 2: a physical for each adult.
+- Month 3: a written care plan, and a meeting with Dr. Ellery.
+- Months 4 to 11: regular check-ins, plus care whenever needed.
+- Month 12: a review of the year, and a plan for the next.
+
+SERVICES
+1. Annual physical: extended and unhurried, for each adult.
+2. Preventive care: an ongoing plan, reviewed through the year.
+3. Prompt visits: same-day or next-day, at the practice, at home locally, or by video.
+4. Travel and multiple homes: care planned around where the member will be.
+5. Specialist coordination: finding specialists, arranging appointments, and reviewing results with the member.
+6. Working with a family office: logistics shared, records kept private.
+
+TRAVEL
+- Before a trip: a review of the trip, vaccination advice, a health summary to carry, and local doctors and hospitals for each stop.
+- During: phone or video access day or night, and introductions to local doctors.
+- After: records collected, a follow-up, and an updated care plan.
+- Emergencies abroad: call the local emergency number first, then the practice.
+- Medical evacuation is not included and needs separate cover.
+- Members with several homes have a local doctor and hospital noted for each residence.
+
+FAMILY OFFICES, ASSISTANTS, AND PRIVACY
+- A family office or assistant can arrange visits, share travel plans, receive invoices, and coordinate logistics, only when the member allows it.
+- The health record, diagnoses and results, and every permission decision stay with the member. Nothing clinical is shared by default.
+- Each adult grants and withdraws access in their own settings. Access is tied to the named staff member and removed the day they leave; the member approves any replacement.
+- Advisers enquiring on behalf of a client should not name the client; details are discussed on the call.
+
+MEMBER AREA (PREVIEW ONLY; NO LOGIN IN THIS PROTOTYPE)
+Members could arrange, change, or cancel visits; send non-urgent questions; follow referrals; read visit notes, results, and the care plan; request refill reviews; share travel plans; view invoices and renewal dates.
+
+INTRODUCTORY CALL
+- Free, 20 minutes, by Google Meet video, weekdays 9:00 am to 5:00 pm Pacific.
+- The concierge can check available times, book a call, and reschedule or cancel a call. Booking needs the visitor's first and last name and email address only. The visitor receives a calendar invitation with a Google Meet link and a six-character booking reference. To reschedule or cancel, the visitor gives the booking reference and the email used to book.
+- Visitors can also use the Book an introductory call button on the Contact page.
+- Booking an introductory call does not create a doctor-patient relationship.
+
+COMMON QUESTIONS
+- Is this insurance? No. Keep your own coverage.
+- Do you see children? Adults only, for now.
+- Is medical evacuation included? No. It needs separate cover.
+- Can I join on my own? Yes, Individual membership is $10,000 a year (sample).
+- How many members per doctor? Up to forty memberships, then a waiting list.
+- Is email or text secure? Standard email and text are not fully secure; health information goes only through secure member messaging.
+- Video visits need consent and are available while the member is physically in California unless the doctor is licensed where they are.
+- Medical doctors in California are licensed by the Medical Board of California: mbc.ca.gov, (800) 633-2322.
