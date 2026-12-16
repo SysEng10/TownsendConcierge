@@ -565,7 +565,7 @@
             <div class="head"><h2>Book an introductory call.</h2><p class="head__sub">Prototype demo: a free 20-minute video call, weekdays 9 am to 5 pm Pacific. Please do not share any medical information.</p></div>
             <p><a class="x-cta" href="https://calendar.app.google/jBMAyvA539PATDfWA" target="_blank" rel="noopener">Book an introductory call</a></p>
             <iframe title="Book an introductory call" loading="lazy" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2dMKdKVV2Wy-xXtl4LP_b2HPO6oTdwfzgBgt2tiCIycumz8zH1R6O-FGYWuoZ0OEHR3-nN9727?gv=true" style="border:0;width:100%;height:600px;margin-top:1rem"></iframe>
-            <p class="fineprint">Prefer to talk first? Tap the video concierge in the corner to ask a question. It is a demo avatar and cannot give medical advice.</p>
+            <p class="fineprint">Prefer to talk first? Tap the video concierge in the corner to ask a question, or to book, move, or cancel your introductory call. It is a demo avatar and cannot give medical advice.</p>
           </section>
 
           <section class="section">
@@ -941,5 +941,30 @@
     <!-- Tavus video concierge (prototype, free plan) -->
     <script src="https://unpkg.com/@tavus/widget@latest"></script>
     <tavus-widget deployment-id="b2aa2647-1bc3-4148-af9c-05995f704959"></tavus-widget>
+    <script>
+    /* Corriveen video concierge: relays Tavus tool calls to the prototype booking engine. */
+    (function () {
+      var API = "https://script.google.com/macros/s/AKfycbwh0F4fAJP2Vg1KntLzfr2T1t-i40-3RhuNc0CwhF8YnutLUPnvwyMm1V-cSUgjWJDeqg/exec";
+      var map = { check_availability: "availability", book_appointment: "book", find_appointment: "find", reschedule_appointment: "reschedule", cancel_appointment: "cancel" };
+      function widget() { return document.querySelector("tavus-widget"); }
+      document.addEventListener("tavus:conversation-started", function () {
+        var el = widget(); if (!el || !el.sendMessage) return;
+        var now = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", weekday: "long", year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+        el.sendMessage({ event_type: "conversation.append_llm_context", properties: { context: "Current date and time in California: " + now + " Pacific." } });
+      });
+      document.addEventListener("tavus:tool-call", function (e) {
+        var d = e.detail || {}; var action = map[d.name]; if (!action) return;
+        var args = {}; try { args = JSON.parse(d.arguments || "{}"); } catch (_) {}
+        var qs = new URLSearchParams({ action: action });
+        ["date", "first_name", "last_name", "email", "start", "booking_reference", "new_start"].forEach(function (k) { if (args[k] != null) qs.set(k, String(args[k])); });
+        fetch(API + "?" + qs.toString()).then(function (r) { return r.json(); })
+          .catch(function () { return { ok: false, message: "The booking service is unavailable. Suggest the Book an introductory call button on the Contact page." }; })
+          .then(function (result) {
+            var el = widget();
+            if (el && el.sendMessage && d.tool_call_id) el.sendMessage({ event_type: "conversation.tool_result", properties: { tool_call_id: d.tool_call_id, output: result, status: "success" } });
+          });
+      });
+    })();
+    </script>
   </body>
 </html>
