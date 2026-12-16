@@ -20,13 +20,21 @@
       .x-menu a:hover { color: var(--text-primary-on); }
       .x-menu a[aria-current="page"] { background: var(--fill-primary-on); color: var(--text-primary); }
       .x-menu-btn { display: none; flex: none; min-height: var(--tap); padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
-      @media (max-width: 899px) {
-        .nav { justify-self: stretch; justify-content: space-between; }
-        .x-brand { min-height: var(--tap); display: flex; align-items: center; }
+      /* phones, small tablets, and iPhone landscape: a tidy bar with a drop-down menu */
+      @media (max-width: 1023px) {
+        .nav { justify-self: stretch; justify-content: space-between; border-radius: var(--r-l); }
+        .x-brand { min-height: var(--tap); display: flex; align-items: center; font: var(--type-body-strong); }
         .x-menu-btn { display: block; margin-left: auto; }
-        .x-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: 6px; border-radius: var(--r-l); box-shadow: var(--hark-shadow); }
+        .x-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 8px; max-height: calc(100dvh - 140px); overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: var(--r-l); background: var(--fill-primary); border: 1px solid var(--stroke-primary-on); box-shadow: var(--hark-shadow); }
         .nav.is-open .x-menu { display: flex; }
-        .x-menu a { display: flex; align-items: center; min-height: var(--tap); padding: 0 16px; }
+        .x-menu a { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--r-m); font: var(--type-body); color: var(--text-primary-on); }
+        .x-menu a + a { border-top: 1px solid var(--stroke-primary-on); }
+        .x-menu a[aria-current="page"] + a, .x-menu a + a[aria-current="page"] { border-top-color: transparent; }
+      }
+      @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+        .x-menu { display: none; flex-direction: row; flex-wrap: wrap; }
+        .nav.is-open .x-menu { display: grid; grid-template-columns: repeat(2, 1fr); }
+        .x-menu a + a { border-top: 0; }
       }
 
       /* the primary call to action, after the kit's primary capsule */
