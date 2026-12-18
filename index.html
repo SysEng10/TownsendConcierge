@@ -13,6 +13,14 @@
       .x-person ul { margin-top: 12px; }
       @media (max-width: 599px) { .x-person { grid-template-columns: 1fr; } }
       .x-article { max-width: 720px; margin: 0 auto; }
+      .x-article__more { margin-top: 8px; }
+      .x-article__more > summary { list-style: none; cursor: pointer; display: inline-block; font: var(--type-body-strong); color: var(--text-primary); padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
+      .x-article__more > summary::-webkit-details-marker { display: none; }
+      .x-article__more > summary::after { content: " \25BE"; }
+      .x-article__more[open] > summary::after { content: " \25B4"; }
+      .x-article__more .x-more-close, .x-article__more[open] .x-more-open { display: none; }
+      .x-article__more[open] .x-more-close { display: inline; }
+      .x-article__close { margin-top: 16px; background: none; border: 0; padding: 8px 0; font: var(--type-body-strong); color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .x-article__hero { display: block; width: 100%; height: auto; border-radius: var(--r-m); margin-bottom: 16px; }
       .x-article__meta, .x-article__by, .x-article__src { font: var(--type-caption); color: var(--text-secondary); }
       .x-article h2 { margin: 6px 0 10px; }
@@ -498,6 +506,7 @@
 
 
 
+
         <!-- DOCTOR WRITING -->
           <section class="section" id="letter">
             <div class="head"><h2>From Dr. Marrack.</h2><p class="sub">Letters and articles written by the doctor for members. Samples for this prototype.</p></div>
@@ -520,6 +529,8 @@
             <p class="x-article__dek">Coronary heart disease is the most common heart disease in the United States and the leading cause of death for men and women. It is also one of the most preventable and treatable. Here is what I want every member to know.</p>
             <p class="x-article__by">By Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-coronary-heart-disease.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What it is</h3>
             <p>Coronary heart disease happens when plaque, a mix of fat, cholesterol, calcium, and other substances, builds up in the arteries that feed the heart. The arteries narrow, less oxygen-rich blood reaches the heart muscle, and blood clots become more likely. That can cause chest pain (angina) or a heart attack.</p>
             <p>About 1 in 20 American adults has coronary artery disease. It killed 371,506 people in 2022, and heart disease overall causes about 1 in every 5 deaths in the United States.</p>
@@ -542,6 +553,8 @@
             <h3>How we manage it together</h3>
             <p>For members with coronary heart disease, or a high risk of it, I set a written plan with clear targets for blood pressure, cholesterol, and blood sugar, and review it with you regularly. Clara Whitlow, our dietitian, builds an eating plan around it, including for travel and dining out. I arrange cardiology referrals and cardiac rehabilitation when needed, and you can reach me directly whenever something feels wrong.</p>
             <p class="x-article__src">Sources: NIH National Heart, Lung, and Blood Institute, Coronary Heart Disease: Risk Factors and Treatment (updated 2024-12-27); CDC, Heart Disease Facts (updated 2024-10-24). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
           <section class="section">
@@ -552,6 +565,8 @@
             <p class="x-article__dek">On December 15, 2026, the FDA approved Galleri, the first blood test cleared to screen for many types of cancer at once. Members often ask how it compares with the whole-body DEXA scan. The short answer: they look for completely different things.</p>
             <p class="x-article__by">By Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-galleri-vs-dexa.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What Galleri is</h3>
             <p>Galleri, made by GRAIL of Sunnyvale, is a prescription blood test for adults aged 50 and older who are not already being checked for suspected cancer. It looks for chemical marks, called methylation patterns, on fragments of DNA that cancer cells shed into the blood. If it finds a cancer signal, it also predicts where in the body the signal may be coming from, to guide further tests.</p>
             <p>Its promise is reach. About 58% of US cancer deaths come from cancers with no recommended screening test, such as pancreatic, ovarian, and liver cancer.</p>
@@ -572,6 +587,8 @@
             <p>Galleri is worth a conversation if you are 50 or over, especially with a strong family history or other risk factors, and if you are prepared for the possibility of follow-up tests after a positive result. Keep all your routine cancer screening either way.</p>
             <p>A whole-body DEXA is most useful for tracking muscle and fat as you change training, diet, or weight, or when bone health is a concern. Women 65 and older, and men with risk factors, should have a bone density check in any case. I will order either test when it makes sense for you, and walk you through every result in person.</p>
             <p class="x-article__src">Sources: FDA, First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older (2026-12-15); MedlinePlus, Bone Density Scan; Cleveland Clinic, DXA Scan (updated 2024-05-28); CDC NHANES Body Composition Procedures Manual (2021). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
         <!-- /DOCTOR WRITING -->
@@ -723,6 +740,8 @@
             <p class="x-article__dek">Gluten-free shelves have grown for years. For a small group of people, avoiding gluten is essential. For most of us, it is a choice with few proven benefits and some real trade-offs.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-gluten.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What gluten is</h3>
             <p>Gluten is a protein found naturally in wheat, barley, and rye. It gives dough its stretch and bread its chew, which is why it is in most bread, pasta, and baked goods. It also turns up in places people do not expect: sauces, soups, packaged meals, and some supplements.</p>
             <h3>Who must avoid it</h3>
@@ -739,6 +758,8 @@
             <h3>What we suggest</h3>
             <p>If gluten seems to disagree with you, talk to us before you change anything. If you have no symptoms, there is no need to avoid it; focus instead on whole foods and plenty of fiber.</p>
             <p class="x-article__src">Sources: NIH National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), Definition and Facts for Celiac Disease. Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -750,6 +771,8 @@
             <p class="x-article__dek">Counting macros has become a hobby for many. The science is simpler and more forgiving than the apps suggest: the healthy ranges are wide, and food quality matters more than the exact split.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-macros.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What macros are</h3>
             <p>Macronutrients are the three sources of calories in food: carbohydrate, fat, and protein. Carbohydrate is the body&#x27;s main fuel, fat carries vitamins and builds cells, and protein repairs and maintains muscle and tissue. The body needs all three.</p>
             <h3>The healthy ranges are wide</h3>
@@ -765,6 +788,8 @@
             <h3>What we suggest</h3>
             <p>Build each meal around vegetables, a source of protein, a whole grain or starchy vegetable, and some healthy fat. If you have a specific goal, we can set personal targets together.</p>
             <p class="x-article__src">Sources: National Academies of Sciences, Engineering, and Medicine, Dietary Reference Intakes: Acceptable Macronutrient Distribution Ranges and Recommended Dietary Allowance for protein. Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -776,6 +801,8 @@
             <p class="x-article__dek">More than 40 million Americans have diabetes, and more than 1 in 4 of them do not know it. A diagnosis is serious, but it is manageable. Most of what keeps blood sugar steady happens at the table, and the rest is knowing what to do when it runs low.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-living-with-diabetes.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What it means to be diabetic</h3>
             <p>Your body turns most food into glucose (sugar) and releases it into the blood. Insulin, made by the pancreas, lets that sugar into your cells for energy. With diabetes, the body does not make enough insulin or cannot use it well, so too much sugar stays in the blood. Over time, that can damage the heart, eyes, kidneys, and nerves.</p>
             <p>Type 1 diabetes is an autoimmune condition in which the body stops making insulin, so insulin is needed every day. Type 2 diabetes, about 90 to 95 percent of cases, develops over years as the body uses insulin less well. Prediabetes, affecting more than 2 in 5 US adults, is blood sugar that is higher than normal but not yet diabetes, and lifestyle changes can often prevent it progressing.</p>
@@ -794,6 +821,8 @@
             <h3>What we suggest</h3>
             <p>If you have diabetes or prediabetes, we will build a plan with you: targets, a meal pattern that suits your tastes and travel, and a plan for lows. If you have not been tested and have risk factors, ask us for a simple blood test.</p>
             <p class="x-article__src">Sources: CDC, Diabetes Basics (Jan. 2, 2026); CDC, Low Blood Sugar (Hypoglycemia); CDC, Treatment of Low Blood Sugar; CDC, Diabetes Meal Planning. Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -805,6 +834,8 @@
             <p class="x-article__dek">Meat packaging is crowded with claims. Some are verified, some describe what is already law, and some say less than they seem to. Here is how to read them, and what matters most for your health.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-meat-labels.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>Antibiotics: what the claim covers</h3>
             <p>Farm animals may be given antibiotics to treat or prevent disease. By law, every animal must then go through a withdrawal period before slaughter so residues can leave its system, and USDA inspectors randomly test meat for residues. Violations are rare. In practice, meat on US shelves should not carry antibiotic residues, whatever the label says.</p>
             <p>&quot;Raised without antibiotics&quot; or &quot;no antibiotics added&quot; means something different: the animal was never given antibiotics in its feed, water, or by injection, and the producer must send USDA documentation to use the claim. The main benefit is to public health rather than to the person eating the meat: less antibiotic use on farms helps slow the spread of antibiotic-resistant bacteria.</p>
@@ -822,6 +853,8 @@
             <h3>What we suggest</h3>
             <p>Choose fresh meat over processed, favor poultry, fish, and beans, and keep red meat moderate. If antibiotic use or farming practices matter to you, &quot;raised without antibiotics&quot; and USDA Organic are the claims backed by documentation. Do not pay extra for &quot;hormone-free&quot; chicken or &quot;natural&quot; raw meat: every package already qualifies. Cook meat to a safe temperature with a thermometer.</p>
             <p class="x-article__src">Sources: USDA FSIS, Meat and Poultry Labeling Terms; USDA FSIS, Additives in Meat and Poultry Products; USDA FSIS, Fresh Pork from Farm to Table; USDA FSIS guideline on animal-raising claims (2024). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -833,6 +866,8 @@
             <p class="x-article__dek">Most adults in the world digest lactose less well than they did as babies. For many, that causes no trouble at all. For those it does, a few simple changes keep dairy&#x27;s benefits without the discomfort.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-lactose-intolerance.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What it is</h3>
             <p>Lactose is the natural sugar in milk and milk products. Lactose intolerance means you get digestive symptoms, such as bloating, gas, or diarrhea, after eating or drinking lactose, because your small intestine cannot break all of it down. That reduced ability is called lactose malabsorption.</p>
             <p>Lactose intolerance is not a milk allergy. An allergy is an immune reaction to milk protein and can be serious; intolerance is a digestive problem and is not dangerous.</p>
@@ -848,6 +883,8 @@
             <h3>Get it checked</h3>
             <p>The same symptoms can come from other conditions, including celiac disease and irritable bowel syndrome. If dairy seems to disagree with you, ask us. A simple test can confirm it, and we can help you work out how much you tolerate.</p>
             <p class="x-article__src">Sources: NIH NIDDK, Definition and Facts for Lactose Intolerance; FDA, Raw Milk Misconceptions. Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -859,6 +896,8 @@
             <p class="x-article__dek">Raw milk has a devoted following, and raw-milk cheeses are prized by cheesemakers. The science on drinking raw milk is clear, while raw-milk cheese is a more nuanced story that depends on the type of cheese and who is eating it.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-raw-milk-and-cheese.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What raw means</h3>
             <p>Raw milk has not been pasteurized, the process of heating milk to a set temperature for a set time to kill harmful germs. Pasteurization, standard since the early 1900s, has greatly reduced illness from milk. California is one of the states that allows raw milk to be sold in shops, so it is easy to find here.</p>
             <h3>The risks are real</h3>
@@ -874,6 +913,8 @@
             <h3>What we suggest</h3>
             <p>Choose pasteurized milk: you get the same nutrition without the gamble. Enjoy aged raw-milk cheeses in moderation if you are healthy and like them. If you are pregnant, over 65, have a weakened immune system, or are buying for young children, avoid raw milk and soft raw-milk cheeses altogether. Always read the label.</p>
             <p class="x-article__src">Sources: CDC, Raw Milk (Jan. 31, 2025); FDA, Raw Milk Misconceptions and the Danger of Raw Milk Consumption; 21 CFR Part 133 (cheese aging); CDC, Emerging Infectious Diseases 23(6), 2017. Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -885,6 +926,8 @@
             <p class="x-article__dek">People cut out dairy for many reasons: lactose intolerance, a milk allergy, a vegan diet, or simple preference. Dairy-free can be perfectly healthy, as long as calcium and vitamin D come from somewhere else.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-going-dairy-free.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What dairy provides</h3>
             <p>Milk, yogurt, and cheese are the main source of calcium for most people in the United States. Almost all US milk is also fortified with vitamin D, about 3 mcg (120 IU) per cup. Remove dairy without a plan, and these two nutrients are usually the first to fall short.</p>
             <h3>How much calcium you need</h3>
@@ -898,6 +941,8 @@
             <h3>Supplements, if needed</h3>
             <p>If food falls short, a supplement can fill the gap. Calcium is absorbed best in doses of 500 mg or less at a time, and calcium carbonate works best with food. Calcium can interfere with some medicines, including thyroid medicine and certain antibiotics, so check with Dr. Marrack before starting. We can test vitamin D levels with a simple blood test.</p>
             <p class="x-article__src">Sources: NIH Office of Dietary Supplements consumer fact sheets: Calcium (2023-09-14), Vitamin D (2022-11-08), Vitamin B12 (2023-12-15), Iron (2023-08-17). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -909,6 +954,8 @@
             <p class="x-article__dek">A well-planned vegan diet can meet every nutritional need. The key word is planned: a handful of nutrients come mainly from animal foods, and each one has a reliable plant-based answer.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-eating-vegan.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>What vegan means</h3>
             <p>A vegan diet leaves out all animal foods: meat, poultry, fish, eggs, dairy, and often honey. Done well, plant-based eating is rich in fiber, fruit, vegetables, beans, nuts, and whole grains. The gaps are predictable, so they are easy to plan for.</p>
             <h3>Vitamin B12: the one that needs a supplement</h3>
@@ -925,6 +972,8 @@
             <h3>Special situations</h3>
             <p>Pregnancy, breastfeeding, and feeding young children on a vegan diet need extra care: babies of vegan mothers can also run short of B12. Talk to us before or early in pregnancy so we can plan supplements and tests together.</p>
             <p class="x-article__src">Sources: NIH Office of Dietary Supplements consumer fact sheets: Calcium (2023-09-14), Vitamin D (2022-11-08), Vitamin B12 (2023-12-15), Iron (2023-08-17). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
           </section>
 
@@ -936,6 +985,8 @@
             <p class="x-article__dek">Every diet that removes a food group also removes the nutrients that group supplies. Knowing which ones are at risk, and testing rather than guessing, keeps a strict diet safe over the long term.</p>
             <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-nutrients-strict-diets.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
             <h3>Food groups carry nutrients</h3>
             <p>Strict diets include vegan, dairy-free, gluten-free, very low-carbohydrate, elimination, and very low-calorie plans. Each can be reasonable, yet each takes away foods that supply particular nutrients. The fix is simple: replace what was lost on purpose.</p>
             <h3>Know what each diet puts at risk</h3>
@@ -951,6 +1002,8 @@
             <h3>Test, do not guess</h3>
             <p>Simple blood tests show vitamin D, B12, and iron levels. For members on a strict diet, Clara and Dr. Marrack review results together and adjust food, fortified choices, or supplements, then recheck over time.</p>
             <p class="x-article__src">Sources: NIH Office of Dietary Supplements consumer fact sheets: Calcium (2023-09-14), Vitamin D (2022-11-08), Vitamin B12 (2023-12-15), Iron (2023-08-17). Read 2026-12-18. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
           </article>
             <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
           </section>
@@ -1254,7 +1307,7 @@
           var name = names.indexOf(hash) > -1 ? hash : null, target = null;
           if (!name) {
             var el = doc.getElementById(hash), v = el && el.closest(".x-view");
-            if (v) { name = v.getAttribute("data-view"); target = el; } else name = "home";
+            if (v) { name = v.getAttribute("data-view"); target = el; var dd = el.querySelector && el.querySelector("details.x-article__more"); if (dd) dd.open = true; } else name = "home";
           }
           var view;
           views.forEach(function (v) {
@@ -1411,6 +1464,15 @@
           reply(q);
         });
       })();
+    </script>
+    <script>
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest(".x-article__close");
+        if (!b) return;
+        var d = b.closest("details"), a = b.closest("article");
+        if (d) d.open = false;
+        if (a) a.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     </script>
     <!-- Tavus video concierge (prototype, free plan) -->
     <script src="https://unpkg.com/@tavus/widget@latest"></script>
