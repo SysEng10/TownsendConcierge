@@ -10,6 +10,9 @@
       body { padding-bottom: 72px; }
       .x-person { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 28px; align-items: start; max-width: 900px; margin: 0 auto; }
       .x-person img { width: 100%; height: auto; border-radius: var(--r-m); }
+      .x-person__media { margin: 0; }
+      .x-person__video { width: 100%; height: auto; display: block; border-radius: var(--r-m); background: #000; }
+      .x-person__media figcaption { font-size: 0.85rem; opacity: 0.75; margin-top: 8px; }
       .x-person ul { margin-top: 12px; }
       @media (max-width: 599px) { .x-person { grid-template-columns: 1fr; } }
       .x-article { max-width: 720px; margin: 0 auto; }
@@ -759,7 +762,10 @@
 
           <section class="section" id="nutritionist">
             <div class="x-person">
-              <img src="nutrition/clara-whitlow.jpg" alt="Portrait of Clara Whitlow, a fictional registered dietitian nutritionist" loading="lazy" />
+              <figure class="x-person__media">
+                <video class="x-person__video" src="nutrition/clara-elevator-pitch.mp4" poster="nutrition/clara-elevator-pitch-poster.jpg" width="640" height="800" controls playsinline preload="none" aria-label="Clara Whitlow introduces the nutrition service, 14 seconds"></video>
+                <figcaption>A 14-second hello from Clara Whitlow. AI-generated presenter and voice for this prototype.</figcaption>
+              </figure>
               <div>
                 <p class="x-article__meta">Your nutrition advisor (fictional)</p>
                 <h2>Clara Whitlow, MS, RDN</h2>
