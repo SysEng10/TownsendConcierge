@@ -8,6 +8,21 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
       body { padding-bottom: 72px; }
+      .x-article { max-width: 720px; margin: 0 auto; }
+      .x-article__hero { display: block; width: 100%; height: auto; border-radius: var(--r-m); margin-bottom: 16px; }
+      .x-article__meta, .x-article__by, .x-article__src { font: var(--type-caption); color: var(--text-secondary); }
+      .x-article h2 { margin: 6px 0 10px; }
+      .x-article__dek { font: var(--type-heading); margin-bottom: 8px; }
+      .x-article h3 { margin: 28px 0 8px; }
+      .x-article p + p { margin-top: 10px; }
+      .x-article .links { margin: 16px 0 8px; }
+      .x-article__fig { margin: 20px 0; padding: 16px; border-radius: var(--r-m); background: #fff; }
+      .x-article__fig img { display: block; width: 100%; height: auto; }
+      .x-article__src { margin-top: 24px; }
+      .x-article-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+      .x-article-index a { display: block; text-decoration: none; color: var(--text-primary); }
+      .x-article-index img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-m); margin-bottom: 8px; }
+      .x-article-index span { font: var(--type-body-strong); }
       .x-banner { padding: 8px 16px; border-radius: var(--r-pill); background: var(--fill-tertiary); color: var(--text-secondary); font: var(--type-caption); text-align: center; }
       .x-banner strong { color: var(--text-primary); font-weight: var(--weight-medium); }
       .foot > p { flex: 1 1 100%; margin: 0; }
@@ -587,61 +602,68 @@
             <div class="hero__copy">
               <p class="hero__eyebrow">Nutrition</p>
               <h1 tabindex="-1">Plain answers on food, from your doctor.</h1>
-              <p class="hero__sub">Short notes that cut through diet trends. General information only; your own plan comes from a conversation with Dr. Marrack.</p>
+              <p class="hero__sub">Short articles that cut through diet trends, each with a printable copy. General information only; your own plan comes from a conversation with Dr. Marrack.</p>
             </div>
           </section>
 
-          <section class="section" id="gluten">
-            <div class="head"><h2>The truth about gluten.</h2><p class="sub">Sample article for this prototype.</p></div>
-            <div class="cards">
-              <div>
-                <h3>What it is</h3>
-                <p>Gluten is a protein found naturally in wheat, barley, and rye. It is in bread, pasta, and baked goods, and turns up in many packaged foods.</p>
-              </div>
-              <div>
-                <h3>Who must avoid it</h3>
-                <p>People with coeliac disease, an immune condition that damages the small intestine. It affects about 1 percent of people worldwide, and many have not been diagnosed. People with a wheat allergy also avoid wheat.</p>
-              </div>
-              <div>
-                <h3>Gluten sensitivity</h3>
-                <p>Some people have symptoms such as bloating, abdominal pain, or tiredness after gluten without coeliac disease. It is real, but it does not damage the intestine the way coeliac disease does.</p>
-              </div>
-              <div>
-                <h3>For everyone else</h3>
-                <p>There is no good evidence that cutting gluten helps people without these conditions. Gluten-free products are often lower in fibre and higher in sugar or fat, and whole grains carry real benefits.</p>
-              </div>
-              <div>
-                <h3>Test before you cut</h3>
-                <p>Coeliac tests are most reliable while you are still eating gluten. If you suspect a problem, ask to be tested before changing your diet.</p>
-              </div>
+          <section class="section">
+            <div class="x-article-index">
+              <a href="#gluten"><img src="nutrition/gluten-hero.jpg" alt="" loading="lazy" /><span>The truth about gluten</span></a>
+              <a href="#macros"><img src="nutrition/macros-hero.jpg" alt="" loading="lazy" /><span>The truth about food macros</span></a>
             </div>
           </section>
 
-          <section class="section" id="macros">
-            <div class="head"><h2>The truth about food macros.</h2><p class="sub">Sample article for this prototype.</p></div>
-            <div class="cards">
-              <div>
-                <h3>What macros are</h3>
-                <p>Macronutrients are the three sources of calories: carbohydrate, fat, and protein. Each does a different job, and the body needs all three.</p>
-              </div>
-              <div>
-                <h3>The healthy ranges</h3>
-                <p>For adults, the National Academies set wide ranges: carbohydrate 45 to 65 percent of calories, fat 20 to 35 percent, and protein 10 to 35 percent. Many patterns fit inside them.</p>
-              </div>
-              <div>
-                <h3>Protein</h3>
-                <p>The adult minimum is 0.8 g per kilogram of body weight a day, about 56 g for a 70 kg adult. Older adults and active people often benefit from more. Spread it across meals.</p>
-              </div>
-              <div>
-                <h3>Quality beats ratios</h3>
-                <p>Where the calories come from matters more than the split: whole grains over refined, olive oil and nuts over processed fats, fish, beans, and plenty of vegetables. Aim for about 14 g of fibre per 1,000 calories.</p>
-              </div>
-              <div>
-                <h3>Counting has limits</h3>
-                <p>Tracking macros can help for a short period or a specific goal. It is not required to eat well, and a perfect ratio cannot make up for poor sleep or no exercise.</p>
-              </div>
-            </div>
-            <p class="sub">Sources: National Academies Dietary Reference Intakes; NIDDK (NIH) on coeliac disease. General information, not medical advice.</p>
+          <section class="section">
+          <article class="x-article" id="gluten">
+            <img class="x-article__hero" src="nutrition/gluten-hero.jpg" alt="Whole-grain sourdough, wheat, barley, and rye on a linen table" loading="lazy" />
+            <p class="x-article__meta">Nutrition notes · December 2026 · 4 min read · Sample article</p>
+            <h2>The truth about gluten</h2>
+            <p class="x-article__dek">Gluten-free shelves have grown for years. For a small group of people, avoiding gluten is essential. For most of us, it is a choice with few proven benefits and some real trade-offs.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-gluten.pdf" download>Download printable PDF</a></div>
+            <h3>What gluten is</h3>
+            <p>Gluten is a protein found naturally in wheat, barley, and rye. It gives dough its stretch and bread its chew, which is why it is in most bread, pasta, and baked goods. It also turns up in places people do not expect: sauces, soups, packaged meals, and some supplements.</p>
+            <h3>Who must avoid it</h3>
+            <p>People with coeliac disease. This is an immune condition in which gluten damages the lining of the small intestine, which can lead to poor absorption of nutrients, anaemia, and thinning bones. It affects about 1 percent of people worldwide, and many have not been diagnosed. The only treatment is a strict, lifelong gluten-free diet.</p>
+            <p>People with a wheat allergy also avoid wheat. This is a different condition, with symptoms such as itching or difficulty breathing, and it does not cause long-term damage to the intestine.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-coeliac.png" alt="Chart: 1 dot highlighted out of 100, showing about 1 in 100 people has coeliac disease" loading="lazy" /></figure>
+            <h3>Gluten sensitivity is real, and different</h3>
+            <p>Some people have bloating, abdominal pain, or tiredness after eating gluten, without coeliac disease or an allergy. Their symptoms are genuine, but the condition does not damage the intestine. Other parts of wheat, rather than gluten itself, may be responsible for some of these symptoms.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-gluten-foods.png" alt="Chart: foods that contain gluten compared with naturally gluten-free foods" loading="lazy" /></figure>
+            <h3>For everyone else</h3>
+            <p>There is no good evidence that cutting gluten improves health, energy, or weight for people without these conditions. Many gluten-free products are lower in fibre and some are higher in sugar or fat to make up for texture. Whole grains, including whole wheat, are linked with lower risk of heart disease and type 2 diabetes.</p>
+            <h3>Test before you cut</h3>
+            <p>Coeliac tests are most reliable while you are still eating gluten. If you suspect a problem, ask to be tested before you change your diet. Going gluten-free first can hide the result and delay a proper diagnosis.</p>
+            <h3>What we suggest</h3>
+            <p>If gluten seems to disagree with you, talk to us before you change anything. If you have no symptoms, there is no need to avoid it; focus instead on whole foods and plenty of fibre.</p>
+            <p class="x-article__src">Sources: NIH National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), Definition and Facts for Celiac Disease. Read 2026-12-18. General information, not medical advice.</p>
+          </article>
+          </section>
+
+          <section class="section">
+          <article class="x-article" id="macros">
+            <img class="x-article__hero" src="nutrition/macros-hero.jpg" alt="A balanced plate of salmon, brown rice, sweet potato, greens, and avocado" loading="lazy" />
+            <p class="x-article__meta">Nutrition notes · December 2026 · 4 min read · Sample article</p>
+            <h2>The truth about food macros</h2>
+            <p class="x-article__dek">Counting macros has become a hobby for many. The science is simpler and more forgiving than the apps suggest: the healthy ranges are wide, and food quality matters more than the exact split.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-macros.pdf" download>Download printable PDF</a></div>
+            <h3>What macros are</h3>
+            <p>Macronutrients are the three sources of calories in food: carbohydrate, fat, and protein. Carbohydrate is the body&#x27;s main fuel, fat carries vitamins and builds cells, and protein repairs and maintains muscle and tissue. The body needs all three.</p>
+            <h3>The healthy ranges are wide</h3>
+            <p>For adults, the National Academies set broad ranges: carbohydrate 45 to 65 percent of daily calories, fat 20 to 35 percent, and protein 10 to 35 percent. Many different eating patterns, from Mediterranean to higher-protein, sit comfortably inside them. There is no single perfect ratio.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-macro-ranges.png" alt="Chart: adult ranges, carbohydrate 45 to 65 percent, fat 20 to 35 percent, protein 10 to 35 percent of calories" loading="lazy" /></figure>
+            <h3>Protein: the minimum, and why many need more</h3>
+            <p>The adult minimum is 0.8 g of protein per kilogram of body weight a day, about 56 g for a 70 kg adult. It is a floor set to prevent deficiency, not a target. Older adults and people who exercise often benefit from more, spread evenly across meals.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-protein.png" alt="Chart: daily protein minimum by body weight, from 40 g at 50 kg to 88 g at 110 kg" loading="lazy" /></figure>
+            <h3>Quality beats ratios</h3>
+            <p>Where calories come from matters more than the split. Choose whole grains over refined, olive oil and nuts over processed fats, and fish, beans, and lean meats for protein, with plenty of vegetables and fruit. Aim for about 14 g of fibre for every 1,000 calories.</p>
+            <h3>Counting has limits</h3>
+            <p>Tracking macros can help for a short period or a specific goal, such as building muscle or managing blood sugar. It is not required to eat well, and no ratio makes up for poor sleep, stress, or too little movement.</p>
+            <h3>What we suggest</h3>
+            <p>Build each meal around vegetables, a source of protein, a whole grain or starchy vegetable, and some healthy fat. If you have a specific goal, we can set personal targets together.</p>
+            <p class="x-article__src">Sources: National Academies of Sciences, Engineering, and Medicine, Dietary Reference Intakes: Acceptable Macronutrient Distribution Ranges and Recommended Dietary Allowance for protein. Read 2026-12-18. General information, not medical advice.</p>
+          </article>
             <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
           </section>
         </div>
