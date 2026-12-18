@@ -118,6 +118,7 @@
           <a href="#family-offices" data-view="family-offices">Family offices</a>
           <a href="#doctor" data-view="doctor">Our doctor</a>
           <a href="#news" data-view="news">Health news</a>
+          <a href="#nutrition" data-view="nutrition">Nutrition</a>
           <a href="#contact" data-view="contact">Contact</a>
           <a href="#login" data-view="login">Member login</a>
         </nav>
@@ -507,6 +508,14 @@
             <div class="head"><h2>From Dr. Marrack.</h2><p class="sub">Sample newsletter for this prototype. In the live practice, the doctor posts here from the practice system.</p></div>
             <div class="cards">
               <div>
+                <p class="sub">December 2026 · Letter from the doctor (sample)</p>
+                <h3>Season's greetings</h3>
+                <p>Dear members,</p>
+                <p>As the year draws to a close, thank you for the trust you place in this practice. Whatever you celebrate, and however you spend these weeks, I hope they bring rest, good company, and time with the people who matter most to you.</p>
+                <p>For many, this season is joyful; for some, it is a harder time of year. If it is the latter for you, please call. That is what we are here for.</p>
+                <p>With warm wishes for a healthy and peaceful new year,<br />Dr. Julian Marrack</p>
+              </div>
+              <div>
                 <p class="sub">December 2026 · Newsletter (sample)</p>
                 <h3>Before you travel this winter</h3>
                 <p>Measles is circulating in the United States and abroad this season. If you are travelling over the holidays, ask us to check your vaccination records before you go. We can also prepare a health summary to carry and note local doctors for each stop.</p>
@@ -568,6 +577,71 @@
               </div>
             </div>
             <p class="sub">Summaries are general information, not medical advice. Ask Dr. Marrack how any advisory applies to you. <a class="link" href="https://www.cdc.gov/han/php/about/index.html" target="_blank" rel="noopener">All CDC HAN messages</a></p>
+            <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
+          </section>
+        </div>
+
+        <!-- NUTRITION -->
+        <div class="main x-view" data-view="nutrition" data-title="Nutrition">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Nutrition</p>
+              <h1 tabindex="-1">Plain answers on food, from your doctor.</h1>
+              <p class="hero__sub">Short notes that cut through diet trends. General information only; your own plan comes from a conversation with Dr. Marrack.</p>
+            </div>
+          </section>
+
+          <section class="section" id="gluten">
+            <div class="head"><h2>The truth about gluten.</h2><p class="sub">Sample article for this prototype.</p></div>
+            <div class="cards">
+              <div>
+                <h3>What it is</h3>
+                <p>Gluten is a protein found naturally in wheat, barley, and rye. It is in bread, pasta, and baked goods, and turns up in many packaged foods.</p>
+              </div>
+              <div>
+                <h3>Who must avoid it</h3>
+                <p>People with coeliac disease, an immune condition that damages the small intestine. It affects about 1 percent of people worldwide, and many have not been diagnosed. People with a wheat allergy also avoid wheat.</p>
+              </div>
+              <div>
+                <h3>Gluten sensitivity</h3>
+                <p>Some people have symptoms such as bloating, abdominal pain, or tiredness after gluten without coeliac disease. It is real, but it does not damage the intestine the way coeliac disease does.</p>
+              </div>
+              <div>
+                <h3>For everyone else</h3>
+                <p>There is no good evidence that cutting gluten helps people without these conditions. Gluten-free products are often lower in fibre and higher in sugar or fat, and whole grains carry real benefits.</p>
+              </div>
+              <div>
+                <h3>Test before you cut</h3>
+                <p>Coeliac tests are most reliable while you are still eating gluten. If you suspect a problem, ask to be tested before changing your diet.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="macros">
+            <div class="head"><h2>The truth about food macros.</h2><p class="sub">Sample article for this prototype.</p></div>
+            <div class="cards">
+              <div>
+                <h3>What macros are</h3>
+                <p>Macronutrients are the three sources of calories: carbohydrate, fat, and protein. Each does a different job, and the body needs all three.</p>
+              </div>
+              <div>
+                <h3>The healthy ranges</h3>
+                <p>For adults, the National Academies set wide ranges: carbohydrate 45 to 65 percent of calories, fat 20 to 35 percent, and protein 10 to 35 percent. Many patterns fit inside them.</p>
+              </div>
+              <div>
+                <h3>Protein</h3>
+                <p>The adult minimum is 0.8 g per kilogram of body weight a day, about 56 g for a 70 kg adult. Older adults and active people often benefit from more. Spread it across meals.</p>
+              </div>
+              <div>
+                <h3>Quality beats ratios</h3>
+                <p>Where the calories come from matters more than the split: whole grains over refined, olive oil and nuts over processed fats, fish, beans, and plenty of vegetables. Aim for about 14 g of fibre per 1,000 calories.</p>
+              </div>
+              <div>
+                <h3>Counting has limits</h3>
+                <p>Tracking macros can help for a short period or a specific goal. It is not required to eat well, and a perfect ratio cannot make up for poor sleep or no exercise.</p>
+              </div>
+            </div>
+            <p class="sub">Sources: National Academies Dietary Reference Intakes; NIDDK (NIH) on coeliac disease. General information, not medical advice.</p>
             <div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div>
           </section>
         </div>
@@ -810,6 +884,7 @@
           <a href="#family-offices">Family offices</a>
           <a href="#doctor">Our doctor</a>
           <a href="#news">Health news</a>
+          <a href="#nutrition">Nutrition</a>
           <a href="#contact">Contact</a>
           <a href="#login">Member login</a>
         </nav>
@@ -945,6 +1020,8 @@
             a: "The practice is open weekdays, 8:30 am to 5:00 pm. At all other times, members reach the doctor by phone." },
           { id: "news", chip: "Health news", re: /(news|newsletter|advisor\w*|alert|outbreak|measles|rabies|ebola|hantavirus|cdc|han\b|public health)/,
             a: "Dr. Marrack posts newsletters and the latest CDC Health Alert Network advisories on the Health news page. The newest is a December 4, 2026 advisory on measles in the United States. For how any of it applies to you, ask the doctor.", link: ["#news", "Open Health news"] },
+          { id: "nutrition", chip: "Nutrition", re: /(nutrition|diet|food|gluten|coeliac|celiac|macro\w*|protein|carb\w*|fibre|fiber|eat\w*)/,
+            a: "Dr. Marrack's Nutrition page has plain notes on diet trends, including the truth about gluten and about food macros. For a plan that fits you, ask the doctor.", link: ["#nutrition", "Open Nutrition"] },
           { id: "join", chip: "Joining", re: /(join|sign up|signup|member|waiting list|waitlist|apply|enrol|enroll|start|call)/,
             a: "Start by requesting an introductory call. Each doctor cares for up to forty memberships, individual or family; after that there is a waiting list.", link: ["#contact", "Request an introductory call"] }
         ];
