@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
       body { padding-bottom: 72px; }
+      .x-person { display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 28px; align-items: start; max-width: 900px; margin: 0 auto; }
+      .x-person img { width: 100%; height: auto; border-radius: var(--r-m); }
+      .x-person ul { margin-top: 12px; }
+      @media (max-width: 599px) { .x-person { grid-template-columns: 1fr; } }
       .x-article { max-width: 720px; margin: 0 auto; }
       .x-article__hero { display: block; width: 100%; height: auto; border-radius: var(--r-m); margin-bottom: 16px; }
       .x-article__meta, .x-article__by, .x-article__src { font: var(--type-caption); color: var(--text-secondary); }
@@ -601,8 +605,27 @@
           <section class="hero">
             <div class="hero__copy">
               <p class="hero__eyebrow">Nutrition</p>
-              <h1 tabindex="-1">Plain answers on food, from your doctor.</h1>
-              <p class="hero__sub">Short articles that cut through diet trends, each with a printable copy. General information only; your own plan comes from a conversation with Dr. Marrack.</p>
+              <h1 tabindex="-1">Plain answers on food, from your care team.</h1>
+              <p class="hero__sub">Short articles that cut through diet trends, each with a printable copy. Written by our registered dietitian nutritionist with Dr. Marrack. General information only; your own plan comes from a conversation with them.</p>
+            </div>
+          </section>
+
+          <section class="section" id="nutritionist">
+            <div class="x-person">
+              <img src="nutrition/clara-whitlow.jpg" alt="Portrait of Clara Whitlow, a fictional registered dietitian nutritionist" loading="lazy" />
+              <div>
+                <p class="x-article__meta">Your nutrition advisor (fictional)</p>
+                <h2>Clara Whitlow, MS, RDN</h2>
+                <p class="x-article__dek">Registered dietitian nutritionist, working in partnership with Dr. Marrack.</p>
+                <p>Clara turns medical advice into meals that fit real life: busy weeks, travel, family tables, and restaurants. She and Dr. Marrack share one plan for each member, so your nutrition advice always matches your health record, your medicines, and your test results.</p>
+                <ul>
+                  <li>Personal eating plans for heart health, blood sugar, weight, digestion, and sport</li>
+                  <li>Food intolerance and allergy guidance, with testing arranged through Dr. Marrack</li>
+                  <li>Menus for travel and multiple homes, and notes for household chefs</li>
+                  <li>Follow-up visits in person or by video</li>
+                </ul>
+                <p class="x-article__src">Prototype: Clara Whitlow is an invented person. Her name, credentials, and portrait are fictional.</p>
+              </div>
             </div>
           </section>
 
@@ -623,7 +646,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 4 min read · Sample article</p>
             <h2>The truth about gluten</h2>
             <p class="x-article__dek">Gluten-free shelves have grown for years. For a small group of people, avoiding gluten is essential. For most of us, it is a choice with few proven benefits and some real trade-offs.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-gluten.pdf" download>Download printable PDF</a></div>
             <h3>What gluten is</h3>
             <p>Gluten is a protein found naturally in wheat, barley, and rye. It gives dough its stretch and bread its chew, which is why it is in most bread, pasta, and baked goods. It also turns up in places people do not expect: sauces, soups, packaged meals, and some supplements.</p>
@@ -650,7 +673,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 4 min read · Sample article</p>
             <h2>The truth about food macros</h2>
             <p class="x-article__dek">Counting macros has become a hobby for many. The science is simpler and more forgiving than the apps suggest: the healthy ranges are wide, and food quality matters more than the exact split.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-truth-about-macros.pdf" download>Download printable PDF</a></div>
             <h3>What macros are</h3>
             <p>Macronutrients are the three sources of calories in food: carbohydrate, fat, and protein. Carbohydrate is the body&#x27;s main fuel, fat carries vitamins and builds cells, and protein repairs and maintains muscle and tissue. The body needs all three.</p>
@@ -676,7 +699,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 5 min read · Sample article</p>
             <h2>Living with diabetes: steady blood sugar, day to day</h2>
             <p class="x-article__dek">More than 40 million Americans have diabetes, and more than 1 in 4 of them do not know it. A diagnosis is serious, but it is manageable. Most of what keeps blood sugar steady happens at the table, and the rest is knowing what to do when it runs low.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-living-with-diabetes.pdf" download>Download printable PDF</a></div>
             <h3>What it means to be diabetic</h3>
             <p>Your body turns most food into glucose (sugar) and releases it into the blood. Insulin, made by the pancreas, lets that sugar into your cells for energy. With diabetes, the body does not make enough insulin or cannot use it well, so too much sugar stays in the blood. Over time, that can damage the heart, eyes, kidneys, and nerves.</p>
@@ -705,7 +728,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 5 min read · Sample article</p>
             <h2>What meat labels really mean: antibiotics, hormones, and non-GMO</h2>
             <p class="x-article__dek">Meat packaging is crowded with claims. Some are verified, some describe what is already law, and some say less than they seem to. Here is how to read them, and what matters most for your health.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-meat-labels.pdf" download>Download printable PDF</a></div>
             <h3>Antibiotics: what the claim covers</h3>
             <p>Farm animals may be given antibiotics to treat or prevent disease. By law, every animal must then go through a withdrawal period before slaughter so residues can leave its system, and USDA inspectors randomly test meat for residues. Violations are rare. In practice, meat on US shelves should not carry antibiotic residues, whatever the label says.</p>
@@ -733,7 +756,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 4 min read · Sample article</p>
             <h2>Lactose intolerance: what it is and how to eat well with it</h2>
             <p class="x-article__dek">Most adults in the world digest lactose less well than they did as babies. For many, that causes no trouble at all. For those it does, a few simple changes keep dairy&#x27;s benefits without the discomfort.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-lactose-intolerance.pdf" download>Download printable PDF</a></div>
             <h3>What it is</h3>
             <p>Lactose is the natural sugar in milk and milk products. Lactose intolerance means you get digestive symptoms, such as bloating, gas, or diarrhea, after eating or drinking lactose, because your small intestine cannot break all of it down. That reduced ability is called lactose malabsorption.</p>
@@ -759,7 +782,7 @@
             <p class="x-article__meta">Nutrition notes · December 2026 · 5 min read · Sample article</p>
             <h2>Raw milk and raw cheese: the truth about the risks and benefits</h2>
             <p class="x-article__dek">Raw milk has a devoted following, and raw-milk cheeses are prized by cheesemakers. The science on drinking raw milk is clear, while raw-milk cheese is a more nuanced story that depends on the type of cheese and who is eating it.</p>
-            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <p class="x-article__by">By Clara Whitlow, MS, RDN, with Dr. Julian Marrack</p>
             <div class="links"><a class="x-cta" href="nutrition/corriveen-raw-milk-and-cheese.pdf" download>Download printable PDF</a></div>
             <h3>What raw means</h3>
             <p>Raw milk has not been pasteurized, the process of heating milk to a set temperature for a set time to kill harmful germs. Pasteurization, standard since the early 1900s, has greatly reduced illness from milk. California is one of the states that allows raw milk to be sold in shops, so it is easy to find here.</p>
@@ -1156,7 +1179,7 @@
           { id: "news", chip: "Health news", re: /(news|newsletter|advisor\w*|alert|outbreak|measles|rabies|ebola|hantavirus|cdc|han\b|public health)/,
             a: "Dr. Marrack posts newsletters and the latest CDC Health Alert Network advisories on the Health news page. The newest is a December 4, 2026 advisory on measles in the United States. For how any of it applies to you, ask the doctor.", link: ["#news", "Open Health news"] },
           { id: "nutrition", chip: "Nutrition", re: /(nutrition|diet|food|gluten|celiac|coeliac|macro\w*|protein|carb\w*|fibre|fiber|eat\w*|diabet\w*|glucose|meat|antibiotic\w*|hormone\w*|gmo|organic|lactose|dairy|milk|cheese)/,
-            a: "Dr. Marrack's Nutrition page has plain notes on diet trends, on gluten, food macros, living with diabetes, meat labels, lactose intolerance, and raw milk. For a plan that fits you, ask the doctor.", link: ["#nutrition", "Open Nutrition"] },
+            a: "The Nutrition page, from our dietitian Clara Whitlow and Dr. Marrack, has plain notes on gluten, food macros, living with diabetes, meat labels, lactose intolerance, and raw milk. Members can book Clara for a personal plan.", link: ["#nutrition", "Open Nutrition"] },
           { id: "join", chip: "Joining", re: /(join|sign up|signup|member|waiting list|waitlist|apply|enrol|enroll|start|call)/,
             a: "Start by requesting an introductory call. Each doctor cares for up to forty memberships, individual or family; after that there is a waiting list.", link: ["#contact", "Request an introductory call"] }
         ];
