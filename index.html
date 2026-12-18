@@ -497,6 +497,7 @@
           </section>
 
 
+
         <!-- DOCTOR WRITING -->
           <section class="section" id="letter">
             <div class="head"><h2>From Dr. Marrack.</h2><p class="sub">Letters and articles written by the doctor for members. Samples for this prototype.</p></div>
@@ -541,6 +542,36 @@
             <h3>How we manage it together</h3>
             <p>For members with coronary heart disease, or a high risk of it, I set a written plan with clear targets for blood pressure, cholesterol, and blood sugar, and review it with you regularly. Clara Whitlow, our dietitian, builds an eating plan around it, including for travel and dining out. I arrange cardiology referrals and cardiac rehabilitation when needed, and you can reach me directly whenever something feels wrong.</p>
             <p class="x-article__src">Sources: NIH National Heart, Lung, and Blood Institute, Coronary Heart Disease: Risk Factors and Treatment (updated 2024-12-27); CDC, Heart Disease Facts (updated 2024-10-24). Read 2026-12-18. General information, not medical advice.</p>
+          </article>
+          </section>
+          <section class="section">
+          <article class="x-article" id="galleri">
+            <img class="x-article__hero" src="nutrition/galleri-hero.jpg" alt="A blood collection tube beside a DEXA scanner table" loading="lazy" />
+            <p class="x-article__meta">From Dr. Marrack · December 2026 · 5 min read · Sample article</p>
+            <h2>Galleri and the whole-body DEXA scan: what each test can and cannot tell you</h2>
+            <p class="x-article__dek">On December 15, 2026, the FDA approved Galleri, the first blood test cleared to screen for many types of cancer at once. Members often ask how it compares with the whole-body DEXA scan. The short answer: they look for completely different things.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-galleri-vs-dexa.pdf" download>Download printable PDF</a></div>
+            <h3>What Galleri is</h3>
+            <p>Galleri, made by GRAIL of Sunnyvale, is a prescription blood test for adults aged 50 and older who are not already being checked for suspected cancer. It looks for chemical marks, called methylation patterns, on fragments of DNA that cancer cells shed into the blood. If it finds a cancer signal, it also predicts where in the body the signal may be coming from, to guide further tests.</p>
+            <p>Its promise is reach. About 58% of US cancer deaths come from cancers with no recommended screening test, such as pancreatic, ovarian, and liver cancer.</p>
+            <h3>How well it works</h3>
+            <p>In the PATHFINDER 2 study of about 35,000 adults, Galleri found 35% of the cancers that appeared over 12 months. It correctly gave a negative result to 99.85% of people without cancer, and about 77% of positive results were confirmed as cancer. The larger NHS-Galleri trial in the United Kingdom, with more than 140,000 adults, found 31.6% of cancers.</p>
+            <p>Detection was better for more advanced cancers than early ones, and it varied by cancer type. The FDA has required a follow-up study, and Galleri has not yet been shown to reduce deaths from cancer.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-galleri-results.png" alt="In PATHFINDER 2, Galleri found 35 in 100 cancers within 12 months, and 77 in 100 positive results were confirmed as cancer" loading="lazy" /></figure>
+            <h3>What a result means</h3>
+            <p>A &quot;Cancer Signal Detected&quot; result is not a diagnosis. It means further tests, often imaging and sometimes a biopsy, to find out whether cancer is present. A &quot;No Cancer Signal Detected&quot; result does not rule cancer out. Galleri does not replace mammograms, colonoscopy or other colon screening, cervical screening, or lung scans for those who qualify. It is an addition, not a substitute.</p>
+            <h3>What a whole-body DEXA scan is</h3>
+            <p>DEXA, also written DXA, stands for dual-energy X-ray absorptiometry. It is a very low-dose X-ray scan, done lying on a padded table for about 10 to 30 minutes. A standard DEXA of the hip and spine measures bone density, to diagnose osteopenia and osteoporosis and predict fracture risk.</p>
+            <p>A whole-body DEXA scan adds body composition: fat mass, lean mass, and bone, for the whole body and for the arms, legs, and trunk. Many machines also estimate visceral fat, the internal fat around the organs that matters most for heart and metabolic health. The radiation dose is tiny, about the same as a single day of natural background radiation.</p>
+            <h3>Side by side</h3>
+            <p>Galleri asks one question: is there a cancer signal in the blood? A whole-body DEXA asks different ones: how strong are your bones, and how much of your body is muscle and fat, and where? DEXA does not look for cancer, and Galleri says nothing about bones, muscle, or fat.</p>
+            <p>So the choice is not one or the other. Each answers its own question, and each is useful only when the answer would change what we do.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-galleri-vs-dexa.png" alt="Galleri looks for a cancer signal in the blood; whole-body DEXA measures bone density, fat, and muscle and does not look for cancer" loading="lazy" /></figure>
+            <h3>My advice to members</h3>
+            <p>Galleri is worth a conversation if you are 50 or over, especially with a strong family history or other risk factors, and if you are prepared for the possibility of follow-up tests after a positive result. Keep all your routine cancer screening either way.</p>
+            <p>A whole-body DEXA is most useful for tracking muscle and fat as you change training, diet, or weight, or when bone health is a concern. Women 65 and older, and men with risk factors, should have a bone density check in any case. I will order either test when it makes sense for you, and walk you through every result in person.</p>
+            <p class="x-article__src">Sources: FDA, First FDA Approval for Multi-Cancer Detection Blood Test for Adults Aged 50 and Older (2026-12-15); MedlinePlus, Bone Density Scan; Cleveland Clinic, DXA Scan (updated 2024-05-28); CDC NHANES Body Composition Procedures Manual (2021). Read 2026-12-18. General information, not medical advice.</p>
           </article>
           </section>
         <!-- /DOCTOR WRITING -->
@@ -1297,6 +1328,8 @@
             a: "At nights, weekends and holidays, members reach Dr. Marrack on the same direct number. When he is away, Dr. Tobin Ellery answers." },
           { id: "hours", chip: "Opening hours", re: /(hours|open|opening|close|when are you)/,
             a: "The practice is open weekdays, 8:30 am to 5:00 pm. At all other times, members reach the doctor by phone." },
+          { id: "galleri", chip: "Galleri and DEXA", re: /(galleri|grail|multi.cancer|cancer (blood )?test|cancer screen\w*|dexa|dxa|bone density|body composition|visceral fat|body scan)/,
+            a: "Dr. Marrack's article on the Our doctor page compares Galleri, the cancer blood test the FDA approved on December 15, 2026, with a whole-body DEXA scan. They answer different questions, and neither replaces routine screening. Ask the doctor whether either suits you.", link: ["#galleri", "Read the article"] },
           { id: "heart", chip: "Heart health", re: /(heart|cardi\w*|coronary|cholesterol|blood pressure|statin|angina|chest pain|stent|bypass)/,
             a: "Dr. Marrack's article on coronary heart disease, on the Our doctor page, covers the risks, warning signs, and how it is managed after a diagnosis. If you have chest pain or think someone is having a heart attack, call 911 now.", link: ["#heart", "Read the article"] },
           { id: "news", chip: "Health news", re: /(news|newsletter|advisor\w*|alert|outbreak|measles|rabies|ebola|hantavirus|cdc|han\b|public health)/,
