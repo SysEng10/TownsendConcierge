@@ -46,12 +46,12 @@
       /* top menu, after the nav component's segment track */
       .x-brand { flex: none; padding: 8px 14px; border-radius: var(--r-pill); background: var(--fill-segment); color: var(--text-primary-on); font: var(--type-label); text-decoration: none; white-space: nowrap; }
       .x-menu { display: flex; border-radius: var(--r-pill); background: var(--fill-segment); }
-      .x-menu a { flex: none; padding: 8px 12px; border-radius: var(--r-pill); font: var(--type-label); color: var(--text-secondary-on); text-decoration: none; white-space: nowrap; }
+      .x-menu a { flex: none; padding: 8px 9px; border-radius: var(--r-pill); font: var(--type-label); color: var(--text-secondary-on); text-decoration: none; white-space: nowrap; }
       .x-menu a:hover { color: var(--text-primary-on); }
       .x-menu a[aria-current="page"] { background: var(--fill-primary-on); color: var(--text-primary); }
       .x-menu-btn { display: none; flex: none; min-height: var(--tap); padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); cursor: pointer; }
       /* phones, small tablets, and iPhone landscape: a tidy bar with a drop-down menu */
-      @media (max-width: 1023px) {
+      @media (max-width: 1365px) {
         .nav { justify-self: stretch; justify-content: space-between; border-radius: var(--r-l); }
         .x-brand { min-height: var(--tap); display: flex; align-items: center; font: var(--type-body-strong); }
         .x-menu-btn { display: block; margin-left: auto; }
@@ -61,7 +61,7 @@
         .x-menu a + a { border-top: 1px solid var(--stroke-primary-on); }
         .x-menu a[aria-current="page"] + a, .x-menu a + a[aria-current="page"] { border-top-color: transparent; }
       }
-      @media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+      @media (max-width: 1365px) and (orientation: landscape) and (max-height: 500px) {
         .x-menu { display: none; flex-direction: row; flex-wrap: wrap; }
         .nav.is-open .x-menu { display: grid; grid-template-columns: repeat(2, 1fr); }
         .x-menu a + a { border-top: 0; }
@@ -149,6 +149,8 @@
           <a href="#doctor" data-view="doctor">Our doctor</a>
           <a href="#news" data-view="news">Health news</a>
           <a href="#nutrition" data-view="nutrition">Nutrition</a>
+          <a href="#mens-health" data-view="mens-health">Men's health</a>
+          <a href="#womens-health" data-view="womens-health">Women's health</a>
           <a href="#contact" data-view="contact">Contact</a>
           <a href="#login" data-view="login">Member login</a>
         </nav>
@@ -516,6 +518,8 @@
               </div>
             </div>
           </section>
+
+
 
 
 
@@ -1258,6 +1262,167 @@
           </section>
         </div>
 
+        <!-- MENS-HEALTH -->
+        <div class="main x-view" data-view="mens-health" data-title="Men's health">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Men's health</p>
+              <h1 tabindex="-1">Men's health, explained plainly.</h1>
+              <p class="hero__sub">Dr. Marrack's articles on the tests and treatments that matter most to men, each with a printable copy and what it costs. General information only; your own plan comes from a conversation with him.</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="x-article-index">
+              <a href="#prostate"><img src="nutrition/prostate-hero.jpg" alt="" loading="lazy" /><span>Prostate cancer: screening and treatment choices</span></a>
+            </div>
+          </section>
+
+          <section class="section">
+          <article class="x-article" id="prostate">
+            <img class="x-article__hero" src="nutrition/prostate-hero.jpg" alt="A smiling man in his early sixties in a navy sweater talking with a physician on a garden bench (AI-generated image)" loading="lazy" />
+            <p class="x-article__meta">Men's health · From Dr. Marrack · December 2026 · 7 min read · Sample advisory</p>
+            <h2>Prostate cancer: screening and treatment choices</h2>
+            <p class="x-article__dek">The PSA blood test can find prostate cancer early, but it also finds cancers that would never cause harm. Here is who should be tested and when, what a high result leads to, how the treatments compare, and what each step costs.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-prostate-screening.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
+            <h3>Why this matters</h3>
+            <p>Prostate cancer is the most common cancer in American men. Most cases grow slowly and never become dangerous, but some spread and can be fatal. Screening aims to find the dangerous ones early, while leaving the harmless ones alone.</p>
+            <p>The screening test is PSA, a simple blood test for a protein the prostate makes. A raised level can mean cancer, but it can also mean an enlarged prostate, an infection, or recent exercise or sex.</p>
+            <h3>Who should be tested, and when</h3>
+            <p>In November 2026, the American Cancer Society updated its guidance for the first time since 2010. It now recommends regular PSA tests every two years from age 50 to 69 for men at average risk. Black men should test every year from 45, and men whose father, brother, or son had prostate cancer should start at 45. From 70 to 74 it is an individual decision, and screening is not recommended from 75.</p>
+            <p>The US Preventive Services Task Force still uses its 2018 advice: from 55 to 69, an individual decision with your doctor, and no routine screening from 70. An update is in progress. Urology and cancer center guidelines suggest a first, or baseline, PSA at 45 to 50, and at 40 for men with higher risk, including carriers of a BRCA2 gene change.</p>
+            <h3>What a high PSA leads to</h3>
+            <p>A PSA of 3 or higher is usually treated as raised. The first step is a repeat test two weeks to three months later, because levels can rise for a few days for harmless reasons.</p>
+            <p>If it stays high, the next step today is usually an MRI scan of the prostate, a further blood or urine test that predicts aggressive cancer, or both. A biopsy follows only if these point to a cancer worth finding. More doctors now take biopsy samples through the skin behind the scrotum rather than through the rectum, which lowered infection rates in one large trial.</p>
+            <p>The chart shows what screening does for every 1,000 men aged 55 to 69 who are offered it.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-prostate-screening.png" alt="Per 1,000 men aged 55 to 69 offered PSA screening: 220 have a biopsy, 50 have sexual problems and 15 leakage from treatment, 2 need a hospital stay after biopsy, and 1.3 prostate cancer deaths are avoided" loading="lazy" /></figure>
+            <h3>The treatment choices</h3>
+            <p>Active surveillance: for low-risk cancer, regular PSA tests, MRI scans, and repeat biopsies, with treatment only if the cancer changes. This is now the usual choice for low-risk disease.</p>
+            <p>Surgery: removal of the prostate, now mostly done robotically through small cuts. Radiation: daily treatment over several weeks, a short course of five sessions (SBRT), or radioactive seeds placed in the prostate. Proton therapy has not been shown to work better than modern standard radiation.</p>
+            <p>Focal therapy, such as HIFU (high-intensity focused ultrasound), treats only part of the prostate. It is FDA-approved to destroy prostate tissue, but most US expert groups do not yet recommend it as a first treatment. Hormone therapy lowers testosterone, which fuels the cancer, and is often added to radiation for higher-risk cancer.</p>
+            <h3>How the treatments compare</h3>
+            <p>The UK ProtecT trial followed 1,643 men with mostly low-risk cancer for 15 years. Only 2.7% died of prostate cancer, and the rate was about the same after surgery, radiation, or monitoring. Monitoring did carry a higher chance of the cancer spreading, 9.4% against about 5% after treatment.</p>
+            <p>The side effects differed. Seven to 12 years later, 18% to 24% of men who had surgery needed pads for leakage, against 3% to 8% after radiation. Erections firm enough for sex fell in every group as the men aged. Monitoring in that trial relied mainly on PSA; today&#x27;s surveillance with MRI is likely to be more precise.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-prostate-treatments.png" alt="ProtecT trial at 15 years: deaths from prostate cancer 3.1% with monitoring, 2.2% after surgery, 2.9% after radiation; spread 9.4% with monitoring against about 5%; pads needed 9 to 11%, 18 to 24%, and 3 to 8%" loading="lazy" /></figure>
+            <h3>What it costs, and what insurance pays</h3>
+            <p>Medicare Part B pays for one screening PSA every 12 months for men over 50, at no cost to you. The 2026 Medicare lab price for the test is about $19.</p>
+            <p>Private plans: PSA screening is not one of the preventive tests the Affordable Care Act requires plans to cover free, because the Task Force grades it C. California law requires plans to cover it but allows a copay or deductible; a 2023 bill to make it free was vetoed. The state estimates about 97% of enrollees already pay nothing. Self-funded employer plans follow federal rules, not California&#x27;s.</p>
+            <p>Cash prices vary widely. A PSA at a direct-to-consumer lab is about $49 to $75. The median hospital cash price for a prostate MRI is about $2,644 nationally and about $4,117 in California, and for a biopsy about $2,419 nationally and $5,855 in California. On Medicare, robotic surgery totals about $11,941 (about $1,952 for the patient), and radiation runs from about $9,100 for a five-session course to about $45,300 for 45 sessions. Imaging-center prices are often far lower. All figures are estimates.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-prostate-cost.png" alt="A PSA test costs $0 to $75; MRI or biopsy about $2,419 to $5,855 hospital cash; surgery or radiation about $9,100 to $45,300 in Medicare totals" loading="lazy" /></figure>
+            <h3>Our advice</h3>
+            <p>Talk to us at 45, or at 40 if you are Black, have a close relative with prostate cancer, or carry a BRCA gene change. A baseline PSA helps set how often you need testing. If a result is raised, we arrange the repeat test, MRI, and specialist review, so you only consider a biopsy or treatment with all the facts in front of you.</p>
+            <p>This article is general information, not medical advice; speak to your doctor or pharmacist about your own situation. In an emergency, call 911.</p>
+            <p class="x-article__src">Sources: American Cancer Society prostate cancer early detection guideline, updated 2026-11-12; ACS treatment pages; USPSTF prostate cancer screening recommendation 2018 and update status; AUA/SUO early detection guideline 2023; NCCN prostate early detection 2026; ERSPC 23-year results, NEJM 2025; PREVENT trial; Hamdy et al., ProtecT 15-year results, NEJM 2023; Medicare.gov prostate cancer screenings; CMS clinical lab fee schedule 2026 (G0103); California AB 632 (2023) and veto message; California Health and Safety Code 1367.64; Medicare Procedure Price Lookup; published 2025 to 2026 price surveys. Read 2026-12-19. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
+          </article>
+          </section>
+          <section class="section"><div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div></section>
+        </div>
+        <!-- /MENS-HEALTH -->
+
+        <!-- WOMENS-HEALTH -->
+        <div class="main x-view" data-view="womens-health" data-title="Women's health">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Women's health</p>
+              <h1 tabindex="-1">Women's health, explained plainly.</h1>
+              <p class="hero__sub">Dr. Marrack's articles on screening and care for women, each with a printable copy and what it costs. General information only; your own plan comes from a conversation with him.</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="x-article-index">
+              <a href="#cervical"><img src="nutrition/cervical-hero.jpg" alt="" loading="lazy" /><span>Cervical cancer screening: what changed, and what it costs</span></a>
+              <a href="#breast"><img src="nutrition/breast-hero.jpg" alt="" loading="lazy" /><span>Breast cancer screening: mammograms, dense breasts, and cost</span></a>
+            </div>
+          </section>
+
+          <section class="section">
+          <article class="x-article" id="cervical">
+            <img class="x-article__hero" src="nutrition/cervical-hero.jpg" alt="A woman in a cream sweater talking with a smiling physician in a bright consultation room with plants (AI-generated image)" loading="lazy" />
+            <p class="x-article__meta">Women's health · From Dr. Marrack · December 2026 · 5 min read · Sample advisory</p>
+            <h2>Cervical cancer screening: what changed, and what it costs</h2>
+            <p class="x-article__dek">Cervical cancer is one of the most preventable cancers. Screening has moved from the Pap test to the HPV test, and you can now collect your own sample. Here is the current schedule, what an abnormal result means, and what insurance pays.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-cervical-screening.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
+            <h3>Why this matters</h3>
+            <p>Almost all cervical cancer is caused by long-lasting infection with high-risk types of HPV, the human papillomavirus. Screening finds the virus and early cell changes years before cancer could develop, when treatment is simple. The American Cancer Society estimates 13,490 new cases and 4,200 deaths in the US in 2026, most in women who were not screened regularly.</p>
+            <h3>The current schedule</h3>
+            <p>The American Cancer Society updated its guidance in December 2025. It recommends starting at 25, with an HPV test every five years as the preferred test. An HPV test on a sample you collect yourself, every three years, is an acceptable alternative.</p>
+            <p>The US Preventive Services Task Force still uses its 2018 advice: a Pap test every three years from 21 to 29, then from 30 to 65 a Pap every three years, an HPV test every five years, or both together every five years. Its update, which is expected to favor the HPV test and allow self-collection, was under review in late 2026 and had not been published when we checked.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-cervical-schedule.png" alt="American Cancer Society 2025: HPV test every 5 years from 25 to 65; Task Force 2018: Pap every 3 years from 21 to 29, then HPV every 5, Pap every 3, or both every 5 from 30 to 65" loading="lazy" /></figure>
+            <h3>Collecting your own sample</h3>
+            <p>Since May 2024, the FDA has allowed women to collect their own vaginal swab for HPV testing in a clinic, without a speculum exam. In May 2025 it authorized the first at-home kit, the Teal Wand, for ages 25 to 65. The federal women&#x27;s preventive guidelines now say self-collection should be offered.</p>
+            <p>Self-collection is as accurate for HPV as a clinician&#x27;s sample. If the test is positive, you still need an exam for the next step.</p>
+            <h3>If a result is abnormal</h3>
+            <p>Most abnormal results are not cancer. Depending on the HPV type and the cell changes, the next step is a repeat test in a year, or a colposcopy, in which the doctor looks at the cervix through a magnifier and may take a small biopsy. High-grade changes are usually removed in a short office procedure (LEEP) or treated by freezing or heat.</p>
+            <h3>When you can stop, and the HPV vaccine</h3>
+            <p>Most women can stop at 65 after adequate earlier screening: for example, negative HPV tests at 60 and 65, or three negative Pap tests with the last at 65. Women who had a hysterectomy that removed the cervix, for a reason other than cancer or precancer, usually no longer need screening.</p>
+            <p>The HPV vaccine is already changing the picture. Among screened women aged 20 to 24, cervical precancers fell 79% from 2008 to 2022. Vaccinated women still need screening, because the vaccine does not cover every HPV type.</p>
+            <h3>What it costs, and what insurance pays</h3>
+            <p>Private plans must cover cervical screening at no cost in network, because the Task Force grades it A. The Supreme Court upheld this system in Kennedy v. Braidwood in June 2025. From plan years starting in 2027, plans must also cover self-collection and the follow-up colposcopy and biopsy needed to complete screening, at no cost.</p>
+            <p>Medicare pays for a Pap test and pelvic exam every 24 months, or every 12 months for women at higher risk, and an HPV test with the Pap every five years from 30 to 65, at no cost to you. California&#x27;s Every Woman Counts program offers free screening to women on lower incomes.</p>
+            <p>Cash prices are modest: about $50 for a Pap lab fee, $187 for an exam and Pap together, and $105 for an HPV test (US medians). The Teal Wand at-home kit is $249, or $99 with in-network insurance.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-cervical-cost.png" alt="Cervical screening is free in network on private plans and on Medicare; self-pay costs about $50 to $249" loading="lazy" /></figure>
+            <h3>Our advice</h3>
+            <p>Keep a simple record of your last test and result, and we will remind you when the next is due. If you would rather avoid a speculum exam, ask us about self-collection. If a result is abnormal, we arrange the colposcopy quickly and explain every step.</p>
+            <p>This article is general information, not medical advice; speak to your doctor or pharmacist about your own situation. In an emergency, call 911.</p>
+            <p class="x-article__src">Sources: American Cancer Society cervical cancer screening guideline, updated 2025-12-04; ACS Cancer Facts and Figures 2026; USPSTF cervical cancer screening recommendation 2018 and 2024 draft; HRSA Women&#x27;s Preventive Services Guidelines, updated 2025-12-29; FDA approvals of HPV self-collection (May 2024) and the Teal Wand (May 2025); CDC data on cervical precancers 2008 to 2022; Kennedy v. Braidwood Management, US Supreme Court, 2025-06-27; Medicare.gov cervical and vaginal cancer screenings; California Every Woman Counts; Teal Health pricing; published 2025 to 2026 price surveys. Read 2026-12-19. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
+          </article>
+          </section>
+
+          <section class="section">
+          <article class="x-article" id="breast">
+            <img class="x-article__hero" src="nutrition/breast-hero.jpg" alt="A woman in her late fifties with silver hair walking on a coastal path above the Pacific at sunset (AI-generated image)" loading="lazy" />
+            <p class="x-article__meta">Women's health · From Dr. Marrack · December 2026 · 6 min read · Sample advisory</p>
+            <h2>Breast cancer screening: mammograms, dense breasts, and cost</h2>
+            <p class="x-article__dek">Mammograms now start at 40 for most women. Here is how often to have one, what dense breasts mean for you, when an MRI or ultrasound is worth adding, and what insurance and Medicare pay.</p>
+            <p class="x-article__by">By Dr. Julian Marrack</p>
+            <div class="links"><a class="x-cta" href="nutrition/corriveen-breast-screening.pdf" download>Download printable PDF</a></div>
+            <details class="x-article__more">
+              <summary><span class="x-more-open">Read the full article</span><span class="x-more-close">Hide the article</span></summary>
+            <h3>Why this matters</h3>
+            <p>Breast cancer is the most common cancer in American women. The American Cancer Society estimates 321,910 new invasive cases and 42,140 deaths in 2026. The good news is that the death rate has fallen 44% since 1989, thanks to earlier detection and better treatment.</p>
+            <h3>When to start, and how often</h3>
+            <p>The US Preventive Services Task Force recommends a mammogram every other year from 40 to 74. The American Cancer Society gives women the option of yearly mammograms from 40, recommends them yearly from 45, and allows every other year from 55. The American College of Radiology recommends yearly mammograms from 40 and a risk assessment by 25.</p>
+            <p>Yearly screening finds slightly more cancers; every other year means fewer false alarms. Either is reasonable for a woman at average risk, and the right choice depends on your own risk and preference.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-breast-guidance.png" alt="Task Force: mammogram every other year 40 to 74; American Cancer Society: optional yearly 40 to 44, yearly 45 to 54, yearly or every other year from 55; American College of Radiology: yearly from 40" loading="lazy" /></figure>
+            <h3>3D mammograms and dense breasts</h3>
+            <p>A 3D mammogram (tomosynthesis) takes images from several angles. It leads to slightly fewer false alarms than a standard 2D mammogram and is now widely available.</p>
+            <p>Dense breasts have more glandular and fibrous tissue, which can hide a cancer on a mammogram. About half of women over 40 have them. Since September 2024, every mammogram report must tell you whether your breasts are dense. For women with very dense breasts, adding an MRI halved the cancers found between screenings in the Dutch DENSE trial, from 5.0 to 2.5 per 1,000. Ultrasound finds about 2 to 4 more cancers per 1,000 women, with more false alarms.</p>
+            <h3>If you are at higher risk</h3>
+            <p>Women with a BRCA gene change, a strong family history, or chest radiation when young are usually advised to have a yearly MRI as well as a mammogram, starting at about 25 to 30. A short risk assessment with us tells you which group you are in.</p>
+            <h3>Benefits and harms</h3>
+            <p>Task Force modeling for 1,000 women screened every other year from 40 to 74 shows about 8 deaths prevented, about 1,376 false alarms that lead to more imaging, and about 14 cancers found that would never have caused harm. Over 10 years of yearly screening, about half of women will have at least one false alarm; with screening every other year, it is about 36% to 38%. Most false alarms are cleared with one extra scan.</p>
+            <p>Artificial intelligence is starting to help read mammograms. A large Swedish trial published in January 2026 found AI-supported reading as safe as two radiologists and better at finding cancer, but it is not yet known whether it saves more lives.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-breast-results.png" alt="Per 1,000 women screened every other year from 40 to 74: 8 deaths prevented, 1,376 false alarms, and 14 overdiagnosed cancers" loading="lazy" /></figure>
+            <h3>What a result leads to</h3>
+            <p>If a mammogram shows something to check, you are called back for more images or an ultrasound. Most callbacks are normal. If a biopsy is needed, it is usually a needle biopsy under local anesthetic, with results in a few days.</p>
+            <h3>What it costs, and what insurance pays</h3>
+            <p>Private plans must cover screening mammograms from 40 at no cost in network, and the Supreme Court upheld this in June 2025. From plan years starting in 2026, plans must also cover, at no cost, the follow-up imaging and biopsy needed to complete screening after an abnormal mammogram. Whether extra imaging for dense breasts after a normal mammogram is free varies; ask your plan. California has no separate law on this.</p>
+            <p>Medicare pays for a screening mammogram every 12 months from 40 at no cost to you. Follow-up diagnostic imaging usually carries the normal Part B share. California&#x27;s Every Woman Counts program offers free screening to women on lower incomes.</p>
+            <p>Cash prices: a hospital screening mammogram has a US median of about $248 and about $300 in California; a 3D mammogram about $99 to $559; an ultrasound about $181 at imaging centers and $418 at hospitals; and a breast MRI about $450 to $900 at imaging centers and $2,138 at hospitals. All figures are estimates.</p>
+            <figure class="x-article__fig"><img src="nutrition/chart-breast-cost.png" alt="Screening mammograms are free in network on private plans and yearly from 40 on Medicare; self-pay imaging costs about $99 to $2,138" loading="lazy" /></figure>
+            <h3>Our advice</h3>
+            <p>Start at 40 and choose yearly or every other year with us. Bring your breast density and family history to the conversation; if either raises your risk, we arrange MRI or ultrasound and check your coverage first. Any callback is handled the same week.</p>
+            <p>This article is general information, not medical advice; speak to your doctor or pharmacist about your own situation. In an emergency, call 911.</p>
+            <p class="x-article__src">Sources: USPSTF breast cancer screening recommendation 2024 and modeling report; American Cancer Society screening guideline and Cancer Facts and Figures 2026; American College of Radiology recommendations; FDA Mammography Quality Standards Act density rule, effective 2024-09-10; Bakker et al., DENSE trial, NEJM 2019; BCSC false-positive data; MASAI trial, Lancet 2026; HRSA Women&#x27;s Preventive Services Guidelines (breast follow-up imaging, 2026 plan years); Kennedy v. Braidwood Management, 2025-06-27; Medicare.gov mammograms; California Every Woman Counts; published 2025 to 2026 price surveys. Read 2026-12-19. General information, not medical advice.</p>
+              <button type="button" class="x-link x-article__close">Hide the article</button>
+            </details>
+          </article>
+          </section>
+          <section class="section"><div class="links"><a class="x-cta" href="#contact">Request an introductory call</a></div></section>
+        </div>
+        <!-- /WOMENS-HEALTH -->
+
         <!-- CONTACT -->
         <div class="main x-view" data-view="contact" data-title="Contact">
           <section class="hero">
@@ -1637,6 +1802,12 @@
             a: "We are a people-first practice, and AI never replaces the white-glove, personal touch. We use AI with a human in the lead, only where it serves your interests and helps us serve you better. Dr. Marrack and our team make every decision about your care; AI never diagnoses or prescribes, and you can always reach a person.", link: ["#ai", "How we use AI"] },
           { id: "expired", chip: "Expired medicines", re: /(expir\w*|out of date|out-of-date|excedrin|aspirin|vinegar|dispos\w*|take-?back|medicine cabinet|shelf life|old (pills|medicine|tablets))/,
             a: "Dr. Marrack's article on the Our doctor page covers expired medicines. The FDA advises not using any medicine past its date, because strength and safety are no longer guaranteed. Most tablets mainly get weaker, but aspirin breaks down into salicylic and acetic acid (a vinegar smell is the sign). Never use expired liquid antibiotics, insulin, nitroglycerin, EpiPens, or eye drops. Take old medicine to a pharmacy take-back kiosk. General information only; ask your doctor or pharmacist, and call 911 in an emergency.", link: ["#expired", "Read the article"] },
+          { id: "prostate", chip: "Prostate screening", re: /(prostat\w*|\bpsa\b|men'?s health|active surveillance|prostatectom\w*|hifu|protect trial)/,
+            a: "Dr. Marrack's article on the Men's health page covers prostate cancer screening and treatment. The American Cancer Society now advises a PSA test every two years from 50 to 69, and every year from 45 for Black men, with earlier starts for a family history. A raised PSA is repeated, then checked with an MRI before any biopsy. Medicare pays for a yearly PSA over 50 at no cost. General information only; speak to your doctor.", link: ["#prostate", "Read the article"] },
+          { id: "cervical", chip: "Cervical screening", re: /(cervi\w*|\bpap\b|smear|\bhpv\b|colposcop\w*|\bleep\b|teal wand|self-?collect\w*)/,
+            a: "Dr. Marrack's article on the Women's health page covers cervical cancer screening. The American Cancer Society now advises an HPV test every five years from 25 to 65, or a self-collected HPV test every three years. Screening is free in network on private plans and on Medicare. General information only; speak to your doctor.", link: ["#cervical", "Read the article"] },
+          { id: "breast", chip: "Breast screening", re: /(breast\w*|mammo\w*|tomosynth\w*|dense tissue|women'?s health)/,
+            a: "Dr. Marrack's article on the Women's health page covers breast cancer screening. The Task Force advises a mammogram every other year from 40 to 74; some groups advise yearly. Women with dense breasts or higher risk may add MRI or ultrasound. Screening mammograms are free in network on private plans and yearly from 40 on Medicare. General information only; speak to your doctor.", link: ["#breast", "Read the article"] },
           { id: "knee", chip: "Knee arthritis", re: /(knee\w*|meniscus|menisc\w*|arthroscop\w*|osteoarthritis|arthritis|stem cells?|lipogems|microfragmented|bone marrow (aspirate|concentrate)|bmac|regenerative)/,
             a: "Dr. Marrack's advisory on the Our doctor page compares keyhole surgery to trim a torn meniscus with stem cell or fat injections for knee arthritis. In the trials, surgery did no better than sham surgery or physical therapy at one and five years, and cell injections did no better than a steroid shot at one year, with no randomized five-year data. The FDA has not approved any stem cell product for arthritis. Surgery costs a Medicare patient about $431 to $771; cell injections cost about $1,452 to $5,093 cash and are not covered. General information only; speak to your doctor.", link: ["#knee", "Read the advisory"] },
           { id: "glp1", chip: "GLP-1 medicines", re: /(glp\W?1\w*|wegovy|zepbound|ozempic|mounjaro|rybelsus|foundayo|orforglipron|semaglutide|tirzepatide|weight[- ]loss (drug|medicine|shot|pill|injection)\w*)/,
