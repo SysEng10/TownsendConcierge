@@ -244,6 +244,15 @@
             </div>
           </section>
 
+          <section class="section" id="ai-approach">
+            <div class="head"><h2>We use AI. People stay in the lead.</h2></div>
+            <div class="prose">
+              <p>We use artificial intelligence only where it serves your interests and helps us serve you better: answering common questions, booking calls, and taking routine work off our team so we can give more time to you.</p>
+              <p>Dr. Marrack and our team make every decision about your care. AI never diagnoses, prescribes, or stands in for a conversation with your doctor, and you can always reach a person.</p>
+              <p><a class="link" href="#ai">How we use AI</a></p>
+            </div>
+          </section>
+
           <section class="section">
             <div class="head"><h2>Who answers at night.</h2></div>
             <div class="cards">
@@ -1314,7 +1323,7 @@
               <details id="privacy-practices"><summary>Notice of Privacy Practices</summary><p>Our Notice of Privacy Practices explains how we use and share your medical information, your rights under HIPAA and California's Confidentiality of Medical Information Act, and how to raise a concern. [Placeholder: full notice, available here and at the practice, with its effective date.]</p></details>
               <details id="website-privacy"><summary>Website privacy policy</summary><p>This website collects only what you choose to send us, such as your name, contact details, and reason for enquiring. We use it to respond to you and do not sell or share it for advertising. We do not place advertising or tracking pixels on any page with a form or health information. Our site does not respond to browser Do Not Track signals because it does not track you across other sites. You may ask us to see, correct, or delete what you sent. [Placeholder: privacy contact and effective date.] In this prototype, nothing is sent or saved.</p></details>
               <details id="communications"><summary>Email, text, and video</summary><p>Standard email and text messages are not fully secure. We send health information only through our secure member messaging unless you ask otherwise in writing. We text you only if you agree, and you can reply STOP at any time. Video visits need your consent, recorded in your chart, and are available while you are physically in California unless your doctor is licensed where you are.</p></details>
-              <details id="ai"><summary>Use of artificial intelligence</summary><p>The welcome video presenter on this site is AI-generated. If we ever use generative AI to write a message about your health that no clinician has reviewed, the message will say so and tell you how to reach a person at the practice.</p></details>
+              <details id="ai"><summary>Use of artificial intelligence</summary><p>Our approach: human in the lead. We use AI only where it enriches your interests and our ability to serve you. Dr. Marrack and our team make every decision about your care, and AI never diagnoses, prescribes, or replaces your doctor.</p><p>Where you will see AI today: Emily, the virtual concierge, is an AI assistant that answers general questions and books introductory calls. The welcome video presenter, Clara Whitlow&#39;s video introduction, and the article photos are AI-generated. Articles may be drafted with AI help, and people review and approve every one before it is published.</p><p>If we ever use generative AI to write a message about your health that no clinician has reviewed, the message will say so and tell you how to reach a person at the practice. You can always ask to speak with a person instead.</p></details>
             </div>
           </section>
 
@@ -1336,6 +1345,7 @@
       <footer class="foot">
         <p class="x-banner x-foot-banner"><strong>Prototype: fictional practice, not a medical provider.</strong> All names, addresses, numbers, and credentials are invented. No patient stories, reviews, or medical claims.</p>
         <p><strong>In an emergency, call 911.</strong></p>
+        <p>We use AI with a human in the lead, only where it serves you. <a href="#ai">How we use AI</a>.</p>
         <p>Corriveen Private Medicine. Julian Marrack, M.D., Internal medicine, [Placeholder: board certification]. Medical doctors are licensed and regulated by the Medical Board of California: <a href="https://www.mbc.ca.gov/licensing/Notice-to-Consumers.aspx">mbc.ca.gov</a>, (800) 633-2322. Membership is not insurance.</p>
         <nav aria-label="Legal">
           <a href="#legal">Legal and notices</a>
@@ -1490,6 +1500,8 @@
             a: "The practice is open weekdays, 8:30 am to 5:00 pm. At all other times, members reach the doctor by phone." },
           { id: "galleri", chip: "Cancer screening", re: /(galleri|grail|multi.cancer|cancer (blood )?test|cancer screen\w*|full.body|whole.body|mri|prenuvo|ezra|body scan)/,
             a: "Dr. Marrack has two articles on cancer screening on the Our doctor page: the Galleri blood test, which the FDA approved on December 15, 2026, and whole-body MRI. Each covers cost and coverage under private insurance and Medicare. Neither replaces routine screening.", link: ["#galleri", "Read about Galleri"] },
+          { id: "ai", chip: "How we use AI", re: /(\bai\b|artificial intelligence|chatbot|robot|is this (a )?real|are you (a )?(human|person|real)|automat\w*)/,
+            a: "We use AI with a human in the lead, only where it serves your interests and helps us serve you better. Dr. Marrack and our team make every decision about your care; AI never diagnoses or prescribes, and you can always reach a person.", link: ["#ai", "How we use AI"] },
           { id: "resp", chip: "Cold, flu, or COVID", re: /(cold|flu|influenza|covid\w*|coronavirus|sars|rsv|paxlovid|tamiflu|oseltamivir|xofluza|antiviral\w*|rapid test|home test|pcr|cough|sore throat|fever)/,
             a: "Dr. Marrack's article on the Our doctor page explains how a cold, flu, and COVID-19 differ, which tests to use, treatments, and costs. Symptoms overlap, so only a test tells flu from COVID-19, and flu and COVID-19 treatments work best when started early. Members 65 and older or with a long-term condition should call the same day; for trouble breathing or chest pain, call 911.", link: ["#resp", "Read the article"] },
           { id: "dexa", chip: "DEXA scan", re: /(dexa|dxa|bone density|osteopor\w*|body composition|visceral fat|body fat)/,
