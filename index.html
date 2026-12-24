@@ -90,6 +90,11 @@
       .x-choice input:checked + span { background: var(--fill-primary); color: var(--text-primary-on); border-color: transparent; }
       .x-choice input:focus-visible + span { outline: 2px solid var(--fill-primary); outline-offset: 3px; }
       .x-form__note { margin-top: 10px; font: var(--type-small); color: var(--text-secondary); }
+      .x-pay-in { width: 100%; min-height: var(--tap); padding: 0 14px; border: 1px solid var(--stroke-primary); border-radius: 12px; background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-body); box-sizing: border-box; }
+      .x-pay-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+      .x-pay-grid label { display: grid; gap: 6px; font: var(--type-label); }
+      .x-demo { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--fill-system-red); color: #fff; font: var(--type-caption); letter-spacing: .04em; }
+      .x-pay-total { font: var(--type-body-strong); }
       .x-form__msg { font: var(--type-small); color: var(--fill-system-red); }
       .x-confirm { max-width: 760px; padding: 24px; border-radius: var(--r-m); border: 1px solid var(--stroke-primary); display: grid; gap: 14px; justify-items: start; }
       .x-confirm p { font: var(--type-heading); }
@@ -151,6 +156,7 @@
           <a href="#nutrition" data-view="nutrition">Nutrition</a>
           <a href="#mens-health" data-view="mens-health">Men's health</a>
           <a href="#womens-health" data-view="womens-health">Women's health</a>
+          <a href="#payments" data-view="payments">Payments</a>
           <a href="#contact" data-view="contact">Contact</a>
           <a href="#login" data-view="login">Member login</a>
         </nav>
@@ -905,6 +911,141 @@
           </section>
         </div>
 
+        <!-- PAYMENTS (DEMO) -->
+        <div class="main x-view" data-view="payments" data-title="Payments">
+          <section class="hero">
+            <div class="hero__copy">
+              <p class="hero__eyebrow">Payments <span class="x-demo">DEMO MODE</span></p>
+              <h1 tabindex="-1">Membership billing, simply.</h1>
+              <p class="hero__sub">Choose a plan, see your invoice, and keep your receipts in one place. This is a demonstration: no card is charged and no card details are collected.</p>
+            </div>
+          </section>
+
+          <aside class="callout" aria-label="Demo mode">
+            <p class="callout__head">Demo mode</p>
+            <p class="callout__lead"><strong>Nothing here is real.</strong> Please do not enter real card or health details. The test card shown is a published processor test number, and every invoice and receipt is invented.</p>
+          </aside>
+
+          <section class="section" id="pay-plans">
+            <div class="head"><h2>1. Choose a plan and schedule.</h2><p class="head__sub">Sample fees. Instalment amounts are estimates, shown with no surcharge.</p></div>
+            <div class="x-form" id="x-pay-form">
+              <fieldset>
+                <legend><span class="x-step">Plan</span>Who is covered?</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="pplan" value="10000" checked /><span>Individual, one adult, $10,000 a year</span></label>
+                  <label class="x-choice"><input type="radio" name="pplan" value="35000" /><span>Family, up to four adults, $35,000 a year</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend><span class="x-step">Schedule</span>How would you like to pay?</legend>
+                <div class="x-choices">
+                  <label class="x-choice"><input type="radio" name="psched" value="1" checked /><span>Annually</span></label>
+                  <label class="x-choice"><input type="radio" name="psched" value="4" /><span>Quarterly</span></label>
+                  <label class="x-choice"><input type="radio" name="psched" value="12" /><span>Monthly</span></label>
+                </div>
+              </fieldset>
+              <p class="x-pay-total" id="x-pay-summary" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="section" id="pay-invoice">
+            <div class="head"><h2>2. Your invoice.</h2><p class="head__sub">Membership invoices name the plan only. They never carry visit, diagnosis, or other clinical detail.</p></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Item</th><th scope="col">Detail</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Invoice</th><td>CPM-DEMO-0001</td></tr>
+                  <tr><th scope="row">Member</th><td>Demo Member (invented)</td></tr>
+                  <tr><th scope="row">Description</th><td id="x-inv-desc">Corriveen membership</td></tr>
+                  <tr><th scope="row">Issued</th><td>2027-01-01</td></tr>
+                  <tr><th scope="row">Due</th><td>2027-01-15</td></tr>
+                  <tr><th scope="row">Amount due now</th><td id="x-inv-amt"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="pay-method">
+            <div class="head"><h2>3. Payment method.</h2><p class="head__sub">In production, card entry happens only in the billing provider's secure hosted form, never on this website.</p></div>
+            <div class="x-form">
+              <div class="x-pay-grid" aria-label="Saved test payment method">
+                <label>Saved method<input class="x-pay-in" value="Test Visa ending 4242 (demo)" readonly /></label>
+                <label>Expiry<input class="x-pay-in" value="12/34 (test)" readonly /></label>
+                <label>Billing name<input class="x-pay-in" value="Demo Member" readonly /></label>
+              </div>
+              <p class="x-form__note">These fields are read-only test values. This page has no card number box and sends nothing anywhere. ACH bank transfer would also be offered in production.</p>
+              <div class="links"><button class="x-cta" type="button" id="x-pay-btn">Pay now (demo, no charge)</button></div>
+              <p class="x-form__note" id="x-pay-msg" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <section class="section" id="pay-receipts">
+            <div class="head"><h2>4. Receipts.</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Date</th><th scope="col">Receipt</th><th scope="col">Description</th><th scope="col">Amount</th></tr></thead>
+                <tbody id="x-receipts">
+                  <tr><td>2026-01-02</td><td>CPM-DEMO-R0000</td><td>Corriveen membership, Individual, annual (sample)</td><td>$10,000.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fineprint">Receipts show the plan only, no clinical detail. A superbill is not provided for membership fees in this sample.</p>
+          </section>
+
+          <section class="section" id="pay-hsa">
+            <div class="head"><h2>HSA and FSA.</h2></div>
+            <p>Membership fees at this level are generally not eligible for HSA or FSA payment, and paying for a membership can affect HSA contributions. Please check with your tax adviser or plan administrator before using an HSA or FSA card. General information, not tax advice.</p>
+          </section>
+
+          <section class="section" id="pay-architecture">
+            <div class="head"><h2>How billing would work in production.</h2><p class="head__sub">The intended design from our scope. Nothing below is live.</p></div>
+            <div class="cards">
+              <div>
+                <h3>Hint: membership billing</h3>
+                <ul>
+                  <li>System of record for memberships, invoices, and saved payment methods</li>
+                  <li>Signs a Business Associate Agreement (BAA)</li>
+                  <li>Members sign in to the Hint portal to pay and see receipts</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Stripe: non-clinical charges only</h3>
+                <ul>
+                  <li>For example event tickets or gift items, never membership or care</li>
+                  <li>No BAA, so no clinical detail in descriptions, metadata, or receipts</li>
+                  <li>Hosted checkout only</li>
+                </ul>
+              </div>
+              <div>
+                <h3>QuickBooks Online: accounts</h3>
+                <ul>
+                  <li>Receives deposit totals through Hint's deposit sync</li>
+                  <li>Sees payouts, not member health information</li>
+                </ul>
+              </div>
+            </div>
+            <p class="fineprint">This public site never holds payment or health information. It shows plans and links out to the BAA-covered portal for sign-in, invoices, and payment.</p>
+          </section>
+
+          <section class="section" id="pay-compliance">
+            <div class="head"><h2>Compliance.</h2><p class="head__sub">The standard the live portal is designed to. General information, not legal advice; requires California healthcare attorney sign-off before launch.</p></div>
+            <div class="x-faq">
+              <details><summary>HIPAA and Business Associate Agreements</summary><p>Payment records tied to a patient are protected health information. Only vendors who sign a BAA handle them, so membership billing runs through Hint. Any processor without a BAA, such as Stripe, is used only for non-clinical charges with no clinical detail. The HIPAA section 1179 exemption for banks and payment processors is narrow: it covers routine payment processing only, and does not cover a vendor that sees more than it needs, so it is not relied on.</p></details>
+              <details><summary>Card security (PCI DSS)</summary><p>Card data never touches our website or servers. Members pay only in the processor's hosted fields or hosted checkout, which keeps the practice in the smallest PCI scope (SAQ A). Staff never take card numbers by email, text, or phone notes.</p></details>
+              <details><summary>California privacy (CMIA and CCPA/CPRA)</summary><p>Medical information, including payment records linked to care, is protected under the Confidentiality of Medical Information Act. Members receive a privacy notice at enrollment and give written consent before any disclosure not allowed by law. Website visitor data is covered by our website privacy policy and, where it applies, CCPA and CPRA rights.</p></details>
+              <details><summary>No health or payment data on this website</summary><p>This public site is static and stores nothing. Sign-in, invoices, saved methods, and payment all happen in the BAA-covered billing portal.</p></details>
+              <details><summary>Membership agreement disclosures</summary><p>Before any payment, members sign an agreement that states what the fee covers and what is billed separately, that membership is not insurance, how renewal works, and the cancellation terms, including pro-rata refunds of unused fees.</p></details>
+              <details><summary>Medicare and insurance</summary><p>If Dr. Marrack has opted out of Medicare, Medicare members sign a private contract before care. If he participates, the membership fee cannot cover Medicare-covered services, and nothing is billed twice. Membership fees are kept separate from any insurance billing.</p></details>
+              <details><summary>Accessibility</summary><p>The payment pages and the billing portal are designed to meet WCAG 2.1 level AA, in line with the ADA, with alternatives such as paying by phone through staff using the secure portal.</p></details>
+              <details><summary>Staff access, audit, and retention</summary><p>Staff sign in with multi-factor authentication and role-based access. Every view and change of a billing record is logged. HIPAA documentation is kept at least six years, and financial records for the period our accountant and attorney set.</p></details>
+            </div>
+          </section>
+
+          <section class="section">
+            <p class="fineprint">Prototype: Corriveen is a fictional practice and not a medical provider. Demo mode: no real charges, no real card data, invented names and figures. Not legal or tax advice.</p>
+          </section>
+        </div>
+
         <!-- LEGAL AND NOTICES -->
         <div class="main x-view" data-view="legal" data-title="Legal and notices">
           <section class="hero">
@@ -1279,5 +1420,36 @@
       });
     })();
     </script>
-  </body>
+  <script>
+(function () {
+  "use strict";
+  var d = document, form = d.getElementById("x-pay-form");
+  if (!form) return;
+  var names = { "1": "annual", "4": "quarterly", "12": "monthly" };
+  var n = 1;
+  function money(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function val(name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : null; }
+  function update() {
+    var fee = +val("pplan"), parts = +val("psched");
+    var each = Math.round(fee / parts * 100) / 100;
+    var plan = fee === 10000 ? "Individual" : "Family";
+    d.getElementById("x-pay-summary").textContent = plan + ", " + names[parts] + ": " + money(each) + (parts > 1 ? " each, " + parts + " payments a year (estimate)." : " a year.");
+    d.getElementById("x-inv-desc").textContent = "Corriveen membership, " + plan + ", " + names[parts];
+    d.getElementById("x-inv-amt").textContent = money(each);
+    return { plan: plan, sched: names[parts], amt: each };
+  }
+  form.addEventListener("change", update);
+  update();
+  d.getElementById("x-pay-btn").addEventListener("click", function () {
+    var o = update();
+    var id = "CPM-DEMO-R" + String(n++).padStart(4, "0");
+    var today = new Date().toISOString().slice(0, 10);
+    var tr = d.createElement("tr");
+    [today, id, "Corriveen membership, " + o.plan + ", " + o.sched + " (demo)", money(o.amt)].forEach(function (t) { var td = d.createElement("td"); td.textContent = t; tr.appendChild(td); });
+    var tb = d.getElementById("x-receipts"); tb.insertBefore(tr, tb.firstChild);
+    d.getElementById("x-pay-msg").textContent = "Demo receipt " + id + " added. No card was charged.";
+  });
+})();
+</script>
+</body>
 </html>
