@@ -3,7 +3,7 @@ CORRIVEEN PRIVATE MEDICINE: CONCIERGE KNOWLEDGE BASE (PROTOTYPE)
 IMPORTANT: Corriveen Private Medicine is a fictional practice used for a prototype demonstration. It is not a medical provider. All names, addresses, numbers, fees, and credentials are invented. The concierge never gives medical advice and never collects health information. In an emergency, call 911; abroad, call the local emergency number first.
 
 ABOUT THE PRACTICE
-- A small California concierge (membership) practice: one doctor for at most forty memberships, individual or family, then a waiting list.
+- A small California concierge (membership) practice: one doctor for at most one hundred memberships, individual or family, then a waiting list.
 - What members come for: direct access to their doctor day or night; care that travels with them across homes and time zones; privacy each adult controls.
 - Membership is by introduction: it begins with a free introductory call, then a meeting with Dr. Marrack.
 - Address (fictional): 1 Sample Lane, Suite 100, Sample City.
@@ -16,7 +16,7 @@ THE DOCTORS (FICTIONAL)
 - Who answers: weekdays 8:30 am to 5:00 pm, Dr. Marrack or the practice; nights, weekends, and holidays, Dr. Marrack on the same direct number; when he is away, Dr. Ellery; in an emergency, 911 first, then the practice.
 
 MEMBERSHIP AND FEES (SAMPLE FIGURES)
-- Individual: $10,000 a year, one adult. The member pays.
+- Individual: $5,000 a year, one adult. The member pays.
 - Family: $35,000 a year, up to four adults in one household, one payer, one invoice.
 - Adults only for now; children are not seen.
 - Each adult gets an annual physical. Each adult keeps their own health record, private by default.
@@ -103,8 +103,8 @@ COMMON QUESTIONS
 - Is this insurance? No. Keep your own coverage.
 - Do you see children? Adults only, for now.
 - Is medical evacuation included? No. It needs separate cover.
-- Can I join on my own? Yes, Individual membership is $10,000 a year (sample).
-- How many members per doctor? Up to forty memberships, then a waiting list.
+- Can I join on my own? Yes, Individual membership is $5,000 a year (sample).
+- How many members per doctor? Up to one hundred memberships, then a waiting list.
 - Is email or text secure? Standard email and text are not fully secure; health information goes only through secure member messaging.
 - Video visits need consent and are available while the member is physically in California unless the doctor is licensed where they are.
 - Medical doctors in California are licensed by the Medical Board of California: mbc.ca.gov, (800) 633-2322.
